@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "ranking": {
+      ".read": true,
+      "$uid": {
+        ".write": "$uid.length < 40",
+        ".validate": "newData.hasChildren(['u','alias','sav']) && newData.child('u').val() === $uid && newData.child('alias').isString() && newData.child('alias').val().length < 41 && newData.child('sav').isNumber()"
+      }
+    },
+    "$other": { ".read": false, ".write": false }
+  }
+}
