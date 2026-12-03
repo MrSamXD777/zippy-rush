@@ -26,16 +26,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .tver{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin:0}
 #toast.tqin{animation:tqin .28s ease-out}@keyframes tqin{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
 .mdl{width:min(92vw,400px);text-align:center}.mdl h3{margin:4px 0 8px;font-size:22px;color:#13306b}.mdl p{font-size:16px;line-height:1.35;color:#2b2f45}
-#mdl_in input{width:150px;font:800 28px var(--f);text-align:center;letter-spacing:8px;border:3px solid #13306b;border-radius:12px;padding:8px;margin:6px auto 10px;display:block}
+#mdl_in input::placeholder{font-size:15px;letter-spacing:0;font-weight:600}#mdl_in input{width:180px;font:800 28px var(--f);text-align:center;letter-spacing:8px;border:3px solid #13306b;border-radius:12px;padding:8px;margin:6px auto 10px;display:block}
 #mdl_b{display:grid;gap:8px;margin-top:8px}#mdl_b .big{margin:0 auto}
 .segs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}.segs .seg{flex:0 0 auto}
-.shit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f3f6fb;border-radius:14px;padding:10px;margin:8px 0;text-align:left}
+.shit canvas.mcv{width:56px!important;height:56px!important;max-width:56px;display:block;margin:0!important}.shit{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:#f3f6fb;border-radius:14px;padding:10px;margin:8px 0;text-align:left}
 .shit i{font-style:normal;font-size:30px;text-align:center}.shit b{display:block;font-size:15px;color:#1d1f33}.shit span{font-size:13px;color:#5b6078}
-.shit em{font-style:normal;font-weight:800;color:#1f9d55;font-size:13px}.sb{min-height:44px;border:0;border-radius:12px;background:#13306b;color:#fff;font:800 14px var(--f);padding:0 12px;white-space:nowrap}.sb:disabled{opacity:.4}
+.shit em{font-style:normal;font-weight:800;color:#1f9d55;font-size:13px}.sb{min-height:44px;border:0;border-radius:12px;background:#13306b;color:#fff;font:800 14px var(--f);padding:0 12px;white-space:nowrap}.sb:disabled{opacity:.4}.sb small{font-weight:600;font-size:11px;opacity:.85}
 .room{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 12px}.rm{background:#eef2f8;border-radius:12px;padding:8px 4px;text-align:center;opacity:.45}.rm.on{opacity:1;background:#e3f6ea}
 .rm i{font-style:normal;font-size:28px;display:block}.rm span{font-size:11px;color:#2b2f45;font-weight:700}
 .mt{display:flex;gap:10px;align-items:center;background:#f3f6fb;border-radius:12px;padding:10px;margin:6px 0;text-align:left}.mt i{font-style:normal;font-size:22px}.mt.on{background:#fff6d6}
 .alb{background:#f3f6fb;border-radius:10px;padding:8px 10px;margin:5px 0;text-align:left;font-size:14px}.alb em{font-style:normal;font-weight:800;color:#13306b;margin-right:6px}
+.vrel{background:#ffe4ef;border-radius:12px;padding:8px 10px;font-size:14px;color:#7a1040;margin:8px 0}#vd_house{width:100%;height:auto;border-radius:16px;display:block;margin:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.lfc{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;border-radius:14px;padding:10px;margin:6px 0;text-align:left;font-family:var(--f);background:#f3f6fb}.lfc i{font-style:normal;font-size:26px;text-align:center}.lfc b{display:block;font-size:15px;color:#1d1f33}.lfc span{font-size:12px;color:#5b6078}.lfc.av{background:#fff1c9;cursor:pointer;box-shadow:0 0 0 2px #ffd23f inset}.lfc.dn{opacity:.75}.lfc.lk{opacity:.5}
 .vbill{background:#fff6d6;border-radius:12px;padding:8px 10px;font-size:14px;color:#5a4300}
 .trc{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;width:100%;background:#f3f6fb;border:0;border-radius:16px;padding:12px;margin:8px 0;text-align:left;font-family:var(--f);cursor:pointer}
 .trc i{font-style:normal;font-size:32px;text-align:center}.trc b{display:block;font-size:16px;color:#1d1f33}.trc span{font-size:13px;color:#5b6078}.trc.main{background:#13306b}.trc.main b,.trc.main span{color:#fff}.trc.inv{background:#fff1c9}
@@ -230,7 +232,7 @@ body.riding #tw{font-size:11px}body.riding #tm{font-size:13px;display:-webkit-bo
   <canvas id="tmoto" width="320" height="320"></canvas>
   <button class="big tplay" id="tplay">JUGAR</button>
   <p class="tme" id="tme"></p>
-  <p class="tver">v1.2.2 · Hecho por Samuel para los de Zippy 🛵</p>
+  <p class="tver">v1.3 · Hecho por Samuel para los de Zippy 🛵</p>
 </section>
 
 <section id="reg" class="screen hide">
@@ -313,10 +315,10 @@ body.riding #tw{font-size:11px}body.riding #tm{font-size:13px;display:-webkit-bo
 </section>
 <section id="vida" class="screen hide">
   <div class="panel wide2"><h2>🏠 Mi vida</h2><p class="gtip" id="vd_top"></p><p class="vbill" id="vd_bill"></p>
-   <h3>Mi cuarto</h3><div class="room" id="vd_room"></div>
+   <canvas id="vd_house" width="720" height="480"></canvas><p class="vrel" id="vd_rel"></p><h3>📖 Mi historia</h3><div id="vd_life"></div><h3>Mis cosas</h3><div class="room" id="vd_room"></div>
    <h3>Mis metas</h3><div id="vd_metas"></div>
    <h3>Álbum de recuerdos</h3><div id="vd_album"></div>
-   <button class="big" id="vd_shop">Ir a la tienda</button><button class="ph" id="vd_share">Compartir mis recuerdos</button><button class="ph" id="vd_back">Volver</button></div>
+   <button class="big" id="vd_shop">Ir a la tienda</button><button class="ph" id="vd_share">Compartir mis recuerdos</button><button class="ph" id="vd_pin">🔑 Mi PIN</button><button class="ph" id="vd_back">Volver</button></div>
 </section>
 <section id="tarde" class="screen hide">
   <div class="panel wide2"><h2 id="tr_t"></h2><div id="tr_list"></div></div>
@@ -356,7 +358,7 @@ body.riding #tw{font-size:11px}body.riding #tm{font-size:13px;display:-webkit-bo
     <h2>Cómo se juega</h2>
     <details open><summary>Tu día de trabajo</summary><p>Cada partida es un día. Te alistas a las 7:45, haces el turno en Zippy de 8:00 AM a 4:00 PM (unos 4 minutos reales) y al salir decides: ir a tu camello extra, ir a una cita si la conseguiste, o descansar y pasar al día siguiente. Lo que ganas se suma a tus ahorros.</p></details>
     <details><summary>Alistarse: la dotación</summary><p>Tienes 10 segundos para tocar lo que te vas a poner: chaqueta, casco, carnet, caja e impermeable. Lo que se te olvide tiene consecuencias: sin casco cada caída quita 2 vidas, sin caja los pedidos se dañan más, sin chaqueta o carnet Juan Camilo te puede multar y sin impermeable te mojas si llueve.</p></details>
-    <details><summary>Lo nuevo: tienda, mi vida y tardes</summary><p><b>Tienda:</b> con tus ahorros compras motos, mejoras (llantas, farola LED, maletero, casco, celular), cosas para tu cuarto, gustos y poderes. <b>Poderes:</b> se usan en el turno con la mochila 🎒 de arriba, máximo 2 por turno; en el ranking sale ⚡ al que usó poderes ese día. <b>Mi vida:</b> tu cuarto, tus metas, tus recuerdos y las cuentas: cada 7 días se paga arriendo, plan y comida; si no alcanza, Milo presta con intereses. <b>Tardes:</b> después del turno escoges tu camello, visitar el de un compañero (trabajan juntos y te quedas con el 60 %) o un plan (gimnasio, Fortnite, billar, picadito, paseo, karaoke) que te deja con ánimo para el otro día. <b>Taller:</b> si la moto llega a 0 % se va al taller 15 minutos de verdad. <b>Auxilio:</b> si te varas, puedes llamar a un compañero. <b>Fines de semana:</b> sábado y domingo hay más pedidos y pagan más. <b>PIN:</b> con tu PIN recuperas tu personaje si cambias de celular.</p></details>
+    <details><summary>Lo nuevo: tienda, mi vida y tardes</summary><p><b>Mi historia:</b> en Mi vida se van desbloqueando capítulos según lo que hagas: mudarte, comprar moto, conocer a alguien, ser novios, conocer a la suegra, montar tu negocio... <b>Pareja:</b> después del turno puedes invitarla a salir y ganar cariño; si la dejas sola más de 7 días se pone brava. <b>Vivienda:</b> en la Tienda → Casa te mudas de la pieza a un apartaestudio, un apartamento o tu casa propia. <b>Tienda:</b> con tus ahorros compras motos, mejoras (llantas, farola LED, maletero, casco, celular), cosas para tu cuarto, gustos y poderes. <b>Poderes:</b> se usan en el turno con la mochila 🎒 de arriba, máximo 2 por turno; en el ranking sale ⚡ al que usó poderes ese día. <b>Mi vida:</b> tu cuarto, tus metas, tus recuerdos y las cuentas: cada 7 días se paga arriendo, plan y comida; si no alcanza, Milo presta con intereses. <b>Tardes:</b> después del turno escoges tu camello, visitar el de un compañero (trabajan juntos y te quedas con el 60 %) o un plan (gimnasio, Fortnite, billar, picadito, paseo, karaoke) que te deja con ánimo para el otro día. <b>Taller:</b> si la moto llega a 0 % se va al taller 15 minutos de verdad. <b>Auxilio:</b> si te varas, puedes llamar a un compañero. <b>Fines de semana:</b> sábado y domingo hay más pedidos y pagan más. <b>PIN:</b> con tu PIN recuperas tu personaje si cambias de celular.</p></details>
     <details><summary>Manejar la moto</summary><p><b>Caballito:</b> toca ACELERAR dos veces rápido yendo rápido. La gente aplaude y te da plata, pero si giras duro te caes. Frena para bajar la moto. Con el joystick de la izquierda te mueves a los lados. A la derecha están FRENO y ACELERAR: sin tocar nada la moto va a velocidad normal, con ACELERAR vas más rápido (gasta más gasolina y es más peligroso). Arriba de ellos está el botón de tu poder. Si un pedido se retrasa, el recuadro se pone rojo: toca acelerar. Abajo ves la velocidad y la gasolina. Despacio pasas huecos y policías acostados sin problema; rápido te puedes caer. En un charco no frenes ni gires duro. En semáforo en rojo para antes de la línea. En las glorietas el GPS te dice si sales por la izquierda o la derecha. Tienes 3 vidas por día: si las pierdes, te mandan para la casa.</p></details>
     <details><summary>Recoger y entregar</summary><p>La central te ofrece pedidos: tienes unos segundos para Aceptar o Rechazar (si rechazas mucho, el jefe se enoja). En hora pico (11:30 a 2:00) pagan 20% más, pero hay más tráfico. Cada entrega te da una calificación de estrellas. Ve al local que te dice, frena dentro del cuadro punteado y espera a que se llene el círculo verde. Luego lleva el pedido al cliente antes de que se acabe el tiempo y frena en su cuadro. El estado del pedido baja con cada golpe: si llega maltratado te pagan menos.</p></details>
     <details><summary>Gasolina y daños de la moto</summary><p>La moto gasta gasolina. Cuando está en reserva aparecen estaciones de servicio: frena en el cuadro para tanquear. Si se acaba, te toca empujarla. Los huecos y las caídas desgastan la moto y aparecen daños como pinchazos, frenos malos o la cadena suelta. Al final del día puedes llevarla al taller.</p></details>
@@ -578,13 +580,13 @@ function evRecent(id){const h=jget('zr_evh_'+sel,{}),d=dayOf(sel);return h[id]!=
 function evMark(id){if(PRACTICE)return;const h=jget('zr_evh_'+sel,{});h[id]=dayOf(sel);jset('zr_evh_'+sel,h)}
 
 // ---------- tienda ----------
-const UPS=[['llantas','Llantas nuevas','🛞','Agarran más con lluvia y en trocha',120000],['led','Farola LED','💡','Ves mucho más lejos en la trocha oscura',90000],['maletero','Maletero grande','🧳','El pedido se daña 30 % menos',100000],['casco','Casco certificado','⛑️','Cada golpe le quita menos estado a la moto',80000],['celular','Celular nuevo','📱','Tienes 5 s más para aceptar cada pedido',150000],['imper','Impermeable pro','🧥','Nunca te mojas, aunque se te olvide el de la dotación',60000],['pito','Pito de chiva','📯','Puro estilo: tu pito suena distinto',20000],['stickers','Stickers Zippy','✨','Puro estilo: tu moto brilla en la base',15000]];
-const CASA=[['cama','Cama nueva','🛏️',150000],['ropa','Ropa nueva','👕',80000],['parlante','Parlante','🔊',120000],['cuadro','Cuadro de la Selección','🖼️',40000],['tv','Televisor','📺',300000],['nevera','Nevera','🧊',400000],['consola','Consola','🎮',600000],['portatil','Portátil','💻',900000]];
-const CAPS=[['comer','Salir a comer a Jimenas','🌭',25000,'Un perro con todo y gaseosa. Mañana sales con ánimo: +10 % en el turno.'],['cine','Cine en San Nicolás','🍿',35000,'Película y crispetas. Mañana sales con ánimo: +10 % en el turno.'],['regalo','Regalo para alguien especial','🎁',40000,'Le encantó. Mañana sales con ánimo: +10 % en el turno.'],['lavada','Lavada de moto','🧽',15000,'La moto quedó brillando: +10 % de estado.']];
-const PWS=[['inv','Invisible','👻','15 s sin chocar con nada',60000],['turbo','Turbo Zippy','🚀','10 s de velocidad extra sin caerte',45000],['iman','Imán de propinas','🧲','Todo el turno: propina extra en cada entrega',50000],['freeze','Tiempo congelado','⏱️','8 s en que el tiempo del pedido no corre',40000],['blind','Moto blindada','🛡️','Todo el turno: los golpes no dañan la moto',70000],['gps','GPS pro','📍','Todo el turno: siempre coges el desvío correcto',35000],['indes','Pedido indestructible','🧯','El pedido que llevas llega perfecto',25000]];
+const UPS=[['llantas','Llantas nuevas','🛞','Agarran más con lluvia y en trocha',280000],['led','Farola LED','💡','Ves mucho más lejos en la trocha oscura',150000],['maletero','Maletero grande','🧳','El pedido se daña 30 % menos',220000],['casco','Casco certificado','⛑️','Cada golpe le quita menos estado a la moto',350000],['celular','Celular nuevo','📱','Tienes 5 s más para aceptar cada pedido',900000],['imper','Impermeable pro','🧥','Nunca te mojas, aunque se te olvide el de la dotación',120000],['pito','Pito de chiva','📯','Puro estilo: tu pito suena distinto',45000],['stickers','Stickers Zippy','✨','Puro estilo: tu moto brilla en la base',25000]];
+const CASA=[['cama','Cama nueva','🛏️',900000],['ropa','Ropa nueva','👕',250000],['parlante','Parlante','🔊',300000],['cuadro','Cuadro de la Selección','🖼️',80000],['tv','Televisor','📺',1400000],['nevera','Nevera','🧊',1800000],['consola','Consola','🎮',2400000],['portatil','Portátil','💻',2500000]];
+const CAPS=[['comer','Salir a comer a Jimenas','🌭',25000,'Un perro con todo y gaseosa. Mañana sales con ánimo: +10 % en el turno.'],['cine','Cine en San Nicolás','🍿',35000,'Película y crispetas. Mañana sales con ánimo: +10 % en el turno.'],['regalo','Regalo para alguien especial','🎁',60000,'Le encantó. Mañana sales con ánimo: +10 % en el turno.'],['lavada','Lavada de moto','🧽',15000,'La moto quedó brillando: +10 % de estado.']];
+const PWS=[['inv','Invisible','👻','15 s sin chocar con nada',120000],['turbo','Turbo Zippy','🚀','10 s de velocidad extra sin caerte',90000],['iman','Imán de propinas','🧲','Todo el turno: propina extra en cada entrega',100000],['freeze','Tiempo congelado','⏱️','8 s en que el tiempo del pedido no corre',80000],['blind','Moto blindada','🛡️','Todo el turno: los golpes no dañan la moto',140000],['gps','GPS pro','📍','Todo el turno: siempre coges el desvío correcto',70000],['indes','Pedido indestructible','🧯','El pedido que llevas llega perfecto',50000]];
 const upOf=i=>jget('zr_up_'+i,{}),casaOf=i=>jget('zr_casa_'+i,{}),invOf=i=>jget('zr_inv_'+i,{});
-const ownOf=i=>{const o=jget('zr_own_'+i,null);if(o&&o.length)return o;const m=R[i].moto&&R[i].moto.m;return m?[m]:[]};
-const motoPrice=m=>Math.round((m[1]*11000+300000)/10000)*10000;
+const ownOf=i=>{const o=jget('zr_own_'+i,null);if(o&&o.length)return o;const d=DMOTO[i]&&DMOTO[i][0],m=R[i].moto&&R[i].moto.m;return d?[d]:(m?[m]:[])};
+const MPRICE={"Bajaj Boxer CT 100 ES": 5300000, "Bajaj Boxer CT 100": 4900000, "AKT NKD 125": 4700000, "AKT Dynamic 125": 5400000, "Victory MRX 125": 6200000, "AKT TT 125": 6300000, "Suzuki GN 125": 6400000, "Yamaha Crypton FI": 6900000, "Honda CB 125F": 7300000, "Honda Dio 110": 7400000, "Yamaha YBR 125": 8200000, "Honda CB 150 Invicta": 9200000, "TVS Apache RTR 160": 9800000, "Yamaha XTZ 125": 10200000, "Honda XR 150L": 10400000, "Yamaha FZ 2.0": 10900000, "Suzuki Gixxer 150": 10900000, "Bajaj Pulsar NS 200": 11700000, "KTM Duke 200": 15500000, "Yamaha NMAX 155": 15900000, "Yamaha MT-03": 29500000};const motoPrice=m=>MPRICE[m[0]]||Math.round((m[1]*45000+1000000)/100000)*100000;
 const deudaOf=i=>+(ls.get('zr_deuda_'+i)||0);
 let shopTab='motos';
 function canBuy(p){return savOf(me)>=p}
@@ -594,22 +596,23 @@ function renderShop(){const i=me;$('sh_sav').textContent='Ahorros: '+fmt(savOf(i
  const tabs=[['motos','🏍️ Motos'],['up','🔧 Mejoras'],['pw','⚡ Poderes'],['casa','🏠 Casa'],['cap','🎉 Gustos']];
  $('sh_tabs').innerHTML=tabs.map(([k,n])=>`<button class="seg${shopTab===k?' on':''}" data-st="${k}">${n}</button>`).join('');
  let h='';
- if(shopTab==='motos'){const cur=MODELS.find(m=>m[0]===(R[i].moto&&R[i].moto.m)),own=ownOf(i),trade=cur?Math.round(motoPrice(cur)*.4/10000)*10000:0;
-  h=`<p class="gtip">Tu moto: ${esc(cur?cur[0]:'—')}. Al comprar otra, la vieja te la reciben en ${fmt(trade)}.</p>`+MODELS.slice().sort((a,b)=>a[1]-b[1]).map(m=>{const has=own.includes(m[0]),p=Math.max(0,motoPrice(m)-(has?0:trade)),on=cur&&cur[0]===m[0];
-   return `<div class="shit"><i>🏍️</i><div><b>${esc(m[0])}</b><span>${m[1]} cc · ${Math.round(660*spdF(m[1])/7)} km/h máx.</span></div>${on?'<em>La tuya</em>':has?`<button class="sb" data-use="${esc(m[0])}">Usar</button>`:`<button class="sb" data-moto="${esc(m[0])}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button>`}</div>`}).join('')}
+ if(shopTab==='motos'){const cur=MODELS.find(m=>m[0]===(R[i].moto&&R[i].moto.m)),own=ownOf(i),trade=cur?Math.round(motoPrice(cur)*.5/100000)*100000:0;
+  h=`<p class="gtip">Tu moto: ${esc(cur?cur[0]:'—')}. Al comprar otra, la vieja te la reciben (usada, a la mitad) en ${fmt(trade)}.</p>`+MODELS.slice().sort((a,b)=>motoPrice(a)-motoPrice(b)).map(m=>{const has=own.includes(m[0]),p=Math.max(0,motoPrice(m)-(has?0:trade)),on=cur&&cur[0]===m[0];
+   return `<div class="shit"><canvas class="mcv" width="112" height="112" data-m="${esc(m[0])}"></canvas><div><b>${esc(m[0])}</b><span>${MTNAME[m[2]]||''} · ${m[1]} cc · ${Math.round(660*spdF(m[1])/7)} km/h máx.</span></div>${on?'<em>La tuya</em>':has?`<button class="sb" data-use="${esc(m[0])}">Usar</button>`:`<button class="sb" data-moto="${esc(m[0])}"${canBuy(p)?'':' disabled'}>${fmt(motoPrice(m))}<br><small>pagas ${fmt(p)}</small></button>`}</div>`}).join('')}
  else if(shopTab==='up'){const u=upOf(i);h=UPS.map(([k,n,e,d,p])=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}</b><span>${esc(d)}</span></div>${u[k]?'<em>Ya la tienes</em>':`<button class="sb" data-up="${k}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button>`}</div>`).join('')}
  else if(shopTab==='pw'){const v=invOf(i);h='<p class="gtip">Se usan en el turno con la mochila 🎒 de arriba. Máximo 2 por turno. Lo que gastas sale de tus ahorros, así que también te baja en el ranking.</p>'+PWS.map(([k,n,e,d,p])=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}${v[k]?' · tienes '+v[k]:''}</b><span>${esc(d)}</span></div><button class="sb" data-pw="${k}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button></div>`).join('')}
- else if(shopTab==='casa'){const c=casaOf(i);h=CASA.map(([k,n,e,p])=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}</b><span>Para tu cuarto</span></div>${c[k]?'<em>Ya la tienes</em>':`<button class="sb" data-casa="${k}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button>`}</div>`).join('')}
+ else if(shopTab==='casa'){const c=casaOf(i),vv=vivOf(i);h='<p class="gtip"><b>Dónde vives</b> · cada semana pagas según tu vivienda.</p>'+VIV.map(([k,n,e,p,g,d],q)=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}</b><span>${esc(d)} Gastos: ${fmt(g)}/semana.</span></div>${q===vv?'<em>Aquí vives</em>':q<vv?'<em>Ya pasaste por aquí</em>':`<button class="sb" data-viv="${q}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button>`}</div>`).join('')+'<p class="gtip"><b>Para tu casa</b></p>'+CASA.map(([k,n,e,p])=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}</b><span>Para tu cuarto</span></div>${c[k]?'<em>Ya la tienes</em>':`<button class="sb" data-casa="${k}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button>`}</div>`).join('')}
  else h=CAPS.map(([k,n,e,p,d])=>`<div class="shit"><i>${e}</i><div><b>${esc(n)}</b><span>${esc(d)}</span></div><button class="sb" data-cap="${k}"${canBuy(p)?'':' disabled'}>${fmt(p)}</button></div>`).join('');
- $('sh_list').innerHTML=h}
+ $('sh_list').innerHTML=h;$('sh_list').querySelectorAll('canvas.mcv').forEach(cv=>{const m=MODELS.find(q=>q[0]===cv.dataset.m);if(m)motoPreview(cv,m)})}
 function shopClick(e){const t=e.target.closest('[data-st]');if(t){shopTab=t.dataset.st;renderShop();return}const b=e.target.closest('button.sb');if(!b||b.disabled)return;const i=me;sel=me;
  if(b.dataset.use){const m=MODELS.find(q=>q[0]===b.dataset.use);R[i].moto={m:m[0],t:m[2],c:(R[i].moto&&R[i].moto.c)||m[3]};ls.set('zr_moto_'+i,JSON.stringify(R[i].moto));toast('Moto','Ahora andas en la '+m[0]+'.');renderShop();return}
- if(b.dataset.moto){const m=MODELS.find(q=>q[0]===b.dataset.moto),cur=MODELS.find(q=>q[0]===(R[i].moto&&R[i].moto.m)),trade=cur?Math.round(motoPrice(cur)*.4/10000)*10000:0,p=Math.max(0,motoPrice(m)-trade);
+ if(b.dataset.moto){const m=MODELS.find(q=>q[0]===b.dataset.moto),cur=MODELS.find(q=>q[0]===(R[i].moto&&R[i].moto.m)),trade=cur?Math.round(motoPrice(cur)*.5/100000)*100000:0,p=Math.max(0,motoPrice(m)-trade);
   modal('¿Comprar la '+m[0]+'?','Cuesta '+fmt(motoPrice(m))+'. Te reciben la tuya en '+fmt(trade)+', así que pagas '+fmt(p)+'.',[['Comprarla',()=>{if(!buy(p,m[0]))return true;const own=ownOf(i).filter(x=>x!==(cur&&cur[0]));own.push(m[0]);jset('zr_own_'+i,own);R[i].moto={m:m[0],t:m[2],c:m[3]};ls.set('zr_moto_'+i,JSON.stringify(R[i].moto));mem('moto_'+m[0],'Estrenó moto: '+m[0]+' 🏍️');metaCheck();openShop('motos');return true}],['Mejor no',()=>{openShop('motos');return true},'sec']]);return}
  if(b.dataset.up){const it=UPS.find(q=>q[0]===b.dataset.up);if(buy(it[4],it[1])){const u=upOf(i);u[it[0]]=1;jset('zr_up_'+i,u);metaCheck()}renderShop();return}
  if(b.dataset.pw){const it=PWS.find(q=>q[0]===b.dataset.pw);if(buy(it[4],it[1]+' '+it[2])){const v=invOf(i);v[it[0]]=(v[it[0]]||0)+1;jset('zr_inv_'+i,v)}renderShop();return}
+ if(b.dataset.viv){const q=+b.dataset.viv,v=VIV[q];modal(v[2]+' '+v[1],v[5]+' Cuesta '+fmt(v[3])+' y cada semana pagarás '+fmt(v[4])+' de gastos.',[['Mudarme',()=>{if(!buy(v[3],v[1]))return true;ls.set('zr_viv_'+i,String(q));mem('viv_'+q,'Se mudó: '+v[1].toLowerCase()+' '+v[2]);metaCheck();openVida();return true}],['Todavía no',()=>{openShop('casa');return true},'sec']]);return}
  if(b.dataset.casa){const it=CASA.find(q=>q[0]===b.dataset.casa);if(buy(it[3],it[1]+' '+it[2])){const c=casaOf(i);c[it[0]]=1;jset('zr_casa_'+i,c);mem('casa_'+it[0],'Compró '+it[1].toLowerCase()+' '+it[2]);metaCheck()}renderShop();return}
- if(b.dataset.cap){const it=CAPS.find(q=>q[0]===b.dataset.cap);if(buy(it[3],it[1])){if(it[0]==='lavada'){const m=msOf(i);m.estado=Math.min(100,m.estado+10);ls.set('zr_ms_'+i,JSON.stringify(m))}else ls.set('zr_animo_'+i,'1');mem('cap_'+it[0],it[1]+' '+it[2]);modal(it[1]+' '+it[2],it[4],[['¡Bacano!',()=>{openShop('cap');return true}]])}else renderShop()}}
+ if(b.dataset.cap){const it=CAPS.find(q=>q[0]===b.dataset.cap);if(buy(it[3],it[1])){if(it[0]==='regalo'&&relOf(i)&&relOf(i).lvl){relPts(i,6);relSet(i,{last:dayOf(i),neg:0})}if(it[0]==='lavada'){const m=msOf(i);m.estado=Math.min(100,m.estado+10);ls.set('zr_ms_'+i,JSON.stringify(m))}else ls.set('zr_animo_'+i,'1');mem('cap_'+it[0],it[1]+' '+it[2]);modal(it[1]+' '+it[2],it[4],[['¡Bacano!',()=>{openShop('cap');return true}]])}else renderShop()}}
 
 // ---------- mochila de poderes en el turno ----------
 function openBag(){const g=G;if(!g||g.mode!=='ride'||g.over||PRACTICE&&me<0)return;const v=invOf(sel),has=PWS.filter(([k])=>v[k]>0);g.paused=true;
@@ -629,7 +632,7 @@ function tallerTick(){if(me<0||$('home').classList.contains('hide')){clearInterv
 function tallerListo(){if(!ls.get(tlKey(me)))return;try{localStorage.removeItem(tlKey(me))}catch(e){}const m=msOf(me);m.estado=100;ls.set('zr_ms_'+me,JSON.stringify(m));
  const t=pick(['"Listo, mijo, su moto está lista pa’ rodar. Y deje de andar como loco."','"Quedó como nueva. Le cambié de todo. La próxima la cuida, ¿sí o qué?"','"Ya está, parce. Le cobré barato porque me cae bien... pero no vuelva así."']);
  speak(t,'jefe');modal('🔧 El mecánico',t+' Estado de la moto: 100 %.',[['¡A rodar!',null]])}
-function tallerScreen(){const left=tallerLeft(me),cost=60000;
+function tallerScreen(){const left=tallerLeft(me),cost=150000;
  modal('🔧 Tu moto está en el taller','Le faltan '+mmss(left)+'. Mientras tanto puedes jugar el modo historia, ir a la tienda o visitar el camello de un compañero.'+(left>5*60000?' Arreglo express: '+fmt(cost)+' y queda en 5 minutos.':''),[...(left>5*60000?[['Arreglo express ('+fmt(cost)+')',()=>{if(savOf(me)<cost){toast('Te falta plata','El arreglo express cuesta '+fmt(cost)+'.');return}sel=me;addSav(-cost);ls.set(tlKey(me),String(Date.now()+5*60000));pushRank();toast('Taller','Pagaste el express. En 5 minutos está lista.');goHome();return true}]]:[]),['Visitar a un compañero',()=>{openTarde(true);return true}],['Volver',null,'sec']])}
 
 // ---------- auxilio: un compañero llega a ayudarte ----------
@@ -669,22 +672,27 @@ function metaCheck(){if(me<0||PRACTICE)return;const i=me,M=METAS[i];if(!M)return
 // ---------- Mi vida ----------
 function openVida(){if(me<0)return;sel=me;const i=me,d=dayOf(i),c=casaOf(i),M=METAS[i]||[],done=metasDone(i),A=jget('zr_album_'+i,[]),nextBill=7-((d-1)%7);
  $('vd_top').textContent=R[i].a+' · '+wdOf(d)+', día '+d+' · Ahorros '+fmt(savOf(i));
- $('vd_bill').textContent='Arriendo, plan del celular y comida: '+fmt(GASTOS)+' cada semana. Próximo pago en '+nextBill+' día'+(nextBill===1?'':'s')+'.'+(deudaOf(i)?' Le debes a Milo '+fmt(deudaOf(i))+'. Se descuenta de lo que ganes.':'');
+ $('vd_bill').textContent=VIV[vivOf(i)][1]+': arriendo o cuota, plan del celular y comida: '+fmt(gastosOf(i))+' cada semana. Próximo pago en '+nextBill+' día'+(nextBill===1?'':'s')+'.'+(deudaOf(i)?' Le debes a Milo '+fmt(deudaOf(i))+'. Se descuenta de lo que ganes.':'');
  $('vd_room').innerHTML=CASA.map(([k,n,e,p])=>`<div class="rm${c[k]?' on':''}"><i>${e}</i><span>${c[k]?esc(n):fmt(p)}</span></div>`).join('');
  $('vd_metas').innerHTML=M.map((m,k)=>`<div class="mt${done.includes(k)?' on':''}"><i>${done.includes(k)?'🏆':'🎯'}</i><b>${esc(m[0])}</b></div>`).join('');
  $('vd_album').innerHTML=A.length?A.slice(0,20).map(a=>`<div class="alb"><em>Día ${a.d}</em>${esc(a.t)}</div>`).join(''):'<p class="gtip">Todavía no hay recuerdos. ¡Sal a camellar!</p>';
- show('vida')}
+
+ {const rl=relOf(i);$('vd_rel').textContent=rl&&rl.lvl?'💕 '+REL_LVL[rl.lvl]+(rl.lvl>=1?' · '+rl.n:'')+' · Cariño: '+(rl.pts||0)+(rl.lvl>=3?' · Última salida: hace '+Math.max(0,d-(rl.last||d))+' días':''):'💕 Soltero por ahora. ¿Quién sabe a quién te encuentres en un domicilio?'}
+ $('vd_life').innerHTML=LIFE.map(c=>{const dn=isDone(i,c.id),av=!dn&&c.cond(i),t=c.t||dreamOf(i).t;return `<button class="lfc${av?' av':dn?' dn':' lk'}" data-l="${c.id}"><i>${av||dn?c.e:'🔒'}</i><div><b>${av||dn?esc(t):'???'}</b><span>${av?'¡Disponible! Tócalo para jugarlo':dn?'Ya lo viviste':esc(c.hint)}</span></div></button>`}).join('');
+ show('vida');setTimeout(()=>drawHouse(i),30)}
 const GASTOS=180000;
-function weekBills(i){if(PRACTICE)return;const d=dayOf(i);if(d<=1||(d-1)%7!==0||ls.get('zr_bill_'+i+'_'+d))return;ls.set('zr_bill_'+i+'_'+d,'1');const s=savOf(i);let msg;
- if(s>=GASTOS){sel=i;addSav(-GASTOS);msg='Se pagó lo de la semana: arriendo, plan del celular y comida ('+fmt(GASTOS)+').'}
- else{sel=i;addSav(-s);const falt=GASTOS-s,dd=Math.round(falt*1.2/100)*100;ls.set('zr_deuda_'+i,String(deudaOf(i)+dd));msg='No alcanzó para los gastos de la semana. Milo le prestó lo que faltaba... con intereses: ahora le debe '+fmt(deudaOf(i))+'. "¡Páguenme!"'}
+function weekBills(i){if(PRACTICE)return;const d=dayOf(i);if(d<=1||(d-1)%7!==0||ls.get('zr_bill_'+i+'_'+d))return;ls.set('zr_bill_'+i+'_'+d,'1');const s=savOf(i),GS=gastosOf(i);let msg;{const rl=relOf(i);if(rl&&rl.lvl>=3&&d-(rl.last||0)>=7){rl.neg=1;rl.pts=Math.max(0,(rl.pts||0)-8);jset('zr_rel_'+i,rl)}}
+ if(s>=GS){sel=i;addSav(-GS);msg='Se pagó lo de la semana: arriendo, plan del celular y comida ('+fmt(GS)+').'}
+ else{sel=i;addSav(-s);const falt=GS-s,dd=Math.round(falt*1.2/100)*100;ls.set('zr_deuda_'+i,String(deudaOf(i)+dd));msg='No alcanzó para los gastos de la semana. Milo le prestó lo que faltaba... con intereses: ahora le debe '+fmt(deudaOf(i))+'. "¡Páguenme!"'}
  ls.set('zr_billmsg_'+i,msg)}
 
 // ---------- PIN para recuperar el personaje ----------
 function pinH(p,ci){let h=5381;const s='zr|'+ci+'|'+p;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))|0;return 'p'+(h>>>0).toString(36)}
 const okPin=p=>/^\d{4}$/.test(p);
 let regRows=[];
-function askNewPin(ci,then){modal('Crea tu PIN','4 números que solo tú sepas. Si cambias de celular o se borran los datos, con este PIN recuperas tu personaje y tu plata.',[['Guardar PIN',v=>{if(!okPin(v)){$('mdl_x').textContent='Tienen que ser 4 números. Ejemplo: 2580.';return true}ls.set('zr_pinh',pinH(v,ci));then&&then();return true}],...(then?[]:[['Después',null,'sec']])],{input:'4 números'})}
+function askNewPin(ci,then){const has=!!ls.get('zr_pinh');modal(has?'Cambiar tu PIN':'Crea tu PIN','4 números que solo tú sepas. Si cambias de celular o se borran los datos, con este PIN recuperas tu personaje y tu plata.',[['Guardar PIN',v=>{v=String(v||'').replace(/\D/g,'');if(!okPin(v)){$('mdl_x').textContent='Tienen que ser 4 números. Ejemplo: 2580.';buzz(60);return true}
+  ls.set('zr_pinh',pinH(v,ci));ls.set('zr_pinask','1');if(then){then();try{toast('🔑 PIN guardado','Tu PIN quedó guardado: '+v+'. No se lo digas a nadie.')}catch(e){}return true}
+  try{pushRank()}catch(e){}modal('🔑 PIN guardado','Listo. Tu PIN es '+v+'. Anótalo o tómale foto y no se lo digas a nadie: con él recuperas tu personaje si cambias de celular.',[['Listo',()=>{goHome();return true}]]);return true}],...(then?[]:[['Después',()=>{goHome();return true},'sec']])],{input:'4 números'})}
 function recoverChar(i){const row=regRows.find(q=>+q.ci===i&&q.u!==UID);if(!row){$('rg_msg').textContent=R[i].a+' ya está registrado.';return}
  const appMode=typeof window.ZR_DB_URL==='string';
  if(!appMode){modal('Personaje ocupado',R[i].a+' ya está registrado por otro compañero en esta versión.',[['Listo',()=>{renderReg();show('reg');return true}]]);return}
@@ -705,7 +713,7 @@ function rideStart2(){const g=G;if(!g||g.mode!=='ride')return;const d=dayOf(sel)
  if(g.wk)g.drip.push([JEFE,pick(['¡Hoy es '+wdOf(d)+', mijo! Los fines de semana se mueve todo. No se me quede quieto.','Es '+wdOf(d)+': pedidos por todo lado y paga más. ¡Hoy no se descansa!','Fin de semana, parce. Mucho pedido, mucho tráfico y mucha fiesta. Pilas.']),true,'jefe']);
  if(g.animo)g.drip.push(['Con ánimo','Saliste contento: hoy ganas 10 % más.']);
  if(g.reto)g.drip.push(['🎯 Reto del día',g.reto[0]+'. Premio: '+fmt(g.reto[2])+'.']);
- g.drip.push(['Chisme de la base',pick(CHISMES)])}
+ g.drip.push(['Chisme de la base',pick(CHISMES)]);lifeRideStart()}
 function dripTick(){const g=G;if(!g||g.mode!=='ride'||!g.drip||!g.drip.length||g.over||g.t<g.dripT)return;if(tqOn||!$('ev').classList.contains('hide')){g.dripT=g.t+2;return}
  const q=g.drip.shift();toast(q[0],q[1],q[2]);if(q[3])speak(q[1],q[3]);g.dripT=g.t+rnd(22,30)}
 function rideEnd2(g){let extra='';if(PRACTICE)return extra;
@@ -753,7 +761,7 @@ const vrank=v=>{const l=v.lang.replace('_','-').toUpperCase();return /CO/.test(l
 function sysPick(role){const vs=esVoices().sort((a,b)=>vrank(a)-vrank(b));if(!vs.length)return null;const male=/jorge|diego|juan|carlos|pablo|andr[eé]s|miguel|raul|raúl|enrique|alvaro|álvaro|gonzalo|male|hombre|masculin/i,fem=/paulina|monica|mónica|sabina|helena|elvira|laura|lucia|lucía|paloma|female|mujer|femenin/i;
  if(role==='jefe')return vs.find(v=>male.test(v.name)&&vrank(v)<2)||vs.find(v=>male.test(v.name))||vs[0];if(role==='mujer')return vs.find(v=>fem.test(v.name)&&vrank(v)<2)||vs.find(v=>fem.test(v.name))||vs[0];if(role==='otro')return vs.find(v=>male.test(v.name)&&vrank(v)<2)||vs[0];return vs[0]}
 function voxOf(role){return ls.get('zr_vox_'+role)||''}
-let spUntil=0;function speak(t,who){if(!voiceOn)return;t=t.replace(/[“”"]/g,'');const role=who==='jefe'||who==='central'||who==='mujer'?who:'otro',cfg=voxOf(role);{const n=performance.now(),rd=G&&G.mode==='ride'&&!(ST&&ST.S);if(n<spUntil&&(rd?role!=='central':(role!=='jefe'&&role!=='central'&&!(ST&&ST.S))))return;spUntil=n+Math.min(9000,900+t.length*62)+(rd?3500:600)}
+let spUntil=0;function speak(t,who){if(!voiceOn)return;t=t.replace(/[“”"]/g,'').replace(/([+-])?\$\s?(\d[\d.]*)/g,(m,sg,n)=>(sg==='-'?'menos ':sg==='+'?'más ':'')+n.replace(/\./g,'')+' pesos').replace(/\bUSD\b|d[oó]lares/gi,'pesos');const role=who==='jefe'||who==='central'||who==='mujer'?who:'otro',cfg=voxOf(role);{const n=performance.now(),rd=G&&G.mode==='ride'&&!(ST&&ST.S);if(n<spUntil&&(rd?role!=='central':(role!=='jefe'&&role!=='central'&&!(ST&&ST.S))))return;spUntil=n+Math.min(9000,900+t.length*62)+(rd?3500:600)}
  if(TTS&&!cfg.startsWith('sys:')){const v=cfg.startsWith('tts:')?cfg.slice(4):TTSDEF[role];const go=()=>TTS.speak(t,{voice:v,language:TTSLANG,rate:role==='jefe'?1:1.05});
   go().catch(e=>{const c=e&&e.code;if(c==='busy'||c==='rate_limited')return;if(TTSLANG!=='es'&&c!=='not_granted'&&c!=='viewer_stopped'){TTSLANG=TTSLANG==='es-CO'?'es-419':'es';speak(t,who);return}if(c==='not_granted'||c==='unavailable'){TTS=null;speak(t,who)}});return}
  try{if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){noVoiceMsg();return}
@@ -938,13 +946,14 @@ function payDrop(o,pay,silent){const g=G;if(g.pw==='venta'&&pay>0)pay+=5000;if(p
 // ===== GARAJE: la moto de cada uno =====
 const MODELS=[['Bajaj Boxer CT 100 ES',100,'calle','#1b1b1b'],['Yamaha Crypton FI',114,'scooter','#2e86de'],['Victory MRX 125',125,'enduro','#c0392b'],['Honda CB 150 Invicta',150,'calle','#c0392b'],['AKT NKD 125',125,'calle','#c0392b'],['Bajaj Boxer CT 100',100,'calle','#1d1f33'],['Honda CB 125F',125,'calle','#c0392b'],['Suzuki GN 125',125,'calle','#1d1f33'],['Yamaha YBR 125',125,'calle','#2e86de'],['Yamaha FZ 2.0',150,'calle','#2e86de'],['TVS Apache RTR 160',160,'deportiva','#f1f2f6'],['Suzuki Gixxer 150',155,'deportiva','#2e86de'],['Bajaj Pulsar NS 200',200,'deportiva','#7f8c8d'],['KTM Duke 200',200,'deportiva','#f39c12'],['Yamaha MT-03',321,'deportiva','#1d1f33'],['Honda XR 150L',150,'enduro','#c0392b'],['Yamaha XTZ 125',125,'enduro','#2e86de'],['AKT TT 125',125,'enduro','#16a34a'],['Yamaha NMAX 155',155,'scooter','#1d1f33'],['Honda Dio 110',110,'scooter','#f1f2f6'],['AKT Dynamic 125',125,'scooter','#c0392b']];
 const ccOf=r=>{const m=MODELS.find(q=>q[0]===(r&&r.moto&&r.moto.m));return m?m[1]:(r&&r.moto&&r.moto.t==='scooter'?110:125)};
-const spdF=cc=>.85+(cc-100)*.0018;
+const spdF=cc=>Math.min(1.42,.85+(cc-100)*.0018);
 const MTYPES=[['calle','Calle'],['scooter','Scooter'],['enduro','Enduro'],['deportiva','Deportiva']],MCOLS=['#c0392b','#1d1f33','#f1f2f6','#2e86de','#16a34a','#f39c12','#7f8c8d','#8e44ad'];
 const DMOTO=[['Bajaj Boxer CT 100 ES','#1b1b1b'],['Bajaj Boxer CT 100 ES','#8a8f98'],['Yamaha Crypton FI'],['Victory MRX 125'],['Bajaj Pulsar NS 200'],['Suzuki Gixxer 150'],['Honda CB 150 Invicta']];
 R.forEach((r,i)=>{try{r.moto=JSON.parse(ls.get('zr_moto_'+i)||'null')}catch(e){}if(!r.moto||!r.moto.m){const d=DMOTO[i],m=MODELS.find(q=>q[0]===d[0]);r.moto={m:m[0],t:m[2],c:d[1]||m[3]}}});
+setTimeout(()=>R.forEach((r,i)=>{try{const own=ownOf(i);if(r.moto&&r.moto.m&&own.length&&!own.includes(r.moto.m)){const m=MODELS.find(q=>q[0]===own[0]);if(m){r.moto={m:m[0],t:m[2],c:r.moto.c||m[3]};localStorage.setItem('zr_moto_'+i,JSON.stringify(r.moto))}}}catch(e){}}),0);
 let gm=null;
-function openGarage(i){sel=i;gm={i,m:R[i].moto.m||'',t:R[i].moto.t,c:R[i].moto.c};$('gmod').innerHTML='<option value="">Escoge el modelo de tu moto</option>'+MODELS.map(m=>`<option${m[0]===gm.m?' selected':''}>${esc(m[0])}</option>`).join('');renderGarage();show('gar')}
-function renderGarage(){{const cc=ccOf({moto:gm});$('gtip').textContent=(gm.m?gm.m+' · ':'')+cc+' cc · velocidad máxima aprox. '+Math.round(660*spdF(cc)/7)+' km/h'}$('gtt').innerHTML=MTYPES.map(([k,n])=>`<button class="seg${gm.t===k?' on':''}" data-t="${k}">${n}</button>`).join('');
+function openGarage(i){sel=i;gm={i,m:R[i].moto.m||'',t:R[i].moto.t,c:R[i].moto.c};const own=ownOf(i).filter(n=>MODELS.some(m=>m[0]===n));if(own.length&&!own.includes(gm.m)){gm.m=own[0];const mm=MODELS.find(q=>q[0]===gm.m);if(mm)gm.t=mm[2]}$('gmod').innerHTML=(own.length?'':'<option value="">Escoge el modelo de tu moto</option>')+own.map(n=>`<option${n===gm.m?' selected':''}>${esc(n)}</option>`).join('');renderGarage();show('gar')}
+function renderGarage(){{const cc=ccOf({moto:gm}),mm=MODELS.find(q=>q[0]===gm.m);if(mm)gm.t=mm[2];$('gtip').textContent=(gm.m?gm.m+' · ':'')+cc+' cc · velocidad máxima aprox. '+Math.round(660*spdF(cc)/7)+' km/h · ¿Quieres otra moto? Cómprala en la 🛒 Tienda.';$('gtt').classList.toggle('hide',!!mm)}$('gtt').innerHTML=MTYPES.map(([k,n])=>`<button class="seg${gm.t===k?' on':''}" data-t="${k}">${n}</button>`).join('');
  $('gss').innerHTML=MCOLS.map(c=>`<button class="swc${gm.c===c?' on':''}" data-c="${c}" style="background:${c}" aria-label="Color"></button>`).join('');
  const c=$('gc').getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,260,260);c.fillStyle='#e9edf3';c.fillRect(0,0,260,260);
  c.fillStyle='rgba(0,0,0,.18)';ell(c,135,138,50,90);c.fill();c.save();c.translate(130,140);c.scale(2.1,2.1);drawMoto(c,{...R[gm.i],moto:{t:gm.t,c:gm.c}},false);c.restore()}
@@ -954,7 +963,7 @@ $('gph').onclick=()=>$('gfi').click();
 $('gfi').onchange=()=>{const f=$('gfi').files[0];$('gfi').value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{gm.c=domColor(im);URL.revokeObjectURL(url);renderGarage();$('gtip').textContent='Listo: tomé el color principal de tu moto. Ajusta el tipo y el color si quieres.'};im.src=url};
 $('gmod').onchange=()=>{const m=MODELS.find(q=>q[0]===$('gmod').value);if(m){gm.m=m[0];gm.t=m[2];gm.c=m[3]}else gm.m='';renderGarage()};
-$('gok').onclick=()=>{R[gm.i].moto={m:gm.m,t:gm.t,c:gm.c};ls.set('zr_moto_'+gm.i,JSON.stringify(R[gm.i].moto));drawTitle();goHome()};
+$('gok').onclick=()=>{{const own=ownOf(gm.i);if(gm.m&&!own.includes(gm.m)&&own.length){gm.m=own[0];const mm=MODELS.find(q=>q[0]===gm.m);if(mm)gm.t=mm[2]}}R[gm.i].moto={m:gm.m,t:gm.t,c:gm.c};ls.set('zr_moto_'+gm.i,JSON.stringify(R[gm.i].moto));drawTitle();goHome()};
 $('gx').onclick=goHome;
 function domColor(im){const k=document.createElement('canvas');k.width=k.height=48;const c=k.getContext('2d'),s=Math.min(im.width,im.height);
  c.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,48,48);const d=c.getImageData(8,8,32,32).data,bins={};let gr=[0,0,0,0];
@@ -1186,7 +1195,7 @@ function renderHome(){const r=R[me];$('h_al').textContent=r.a;$('h_nm').textCont
  const c=$('hface').getContext('2d');c.clearRect(0,0,200,200);drawFace(c,100,100,94,r,10);$('h_vz').textContent=voiceOn?'Sonido y voz: sí':'Sonido y voz: no';
  $('h_st').textContent+=' · '+wdOf(dayOf(me));
  if(ls.get(tlKey(me))){tallerTick();if(!tlIv)tlIv=setInterval(tallerTick,1000)}else{$('h_play').classList.remove('locked');$('h_play').textContent='Jugar día de trabajo'}
- setTimeout(()=>{if($('home').classList.contains('hide'))return;metaCheck();if(typeof window.ZR_DB_URL==='string'&&DB&&!ls.get('zr_pinh')&&!ls.get('zr_pinask')){ls.set('zr_pinask','1');askNewPin(me)}},500)}
+ setTimeout(()=>{if($('home').classList.contains('hide'))return;metaCheck();setTimeout(lifeCheck,1500);if(typeof window.ZR_DB_URL==='string'&&DB&&!ls.get('zr_pinh')&&!ls.get('zr_pinask')){ls.set('zr_pinask','1');askNewPin(me)}},500)}
 async function renderReg(){regSel=-1;$('rg_ok').disabled=true;$('rg_ok').textContent='Escoge tu personaje';$('rg_msg').textContent='';
  const draw=taken=>{$('rg_list').innerHTML=R.map((r,i)=>`<button class="rg${taken.has(i)?' taken':''}" data-r="${i}"><canvas width="144" height="144"></canvas><b>${esc(r.a)}</b><span>${taken.has(i)?'Ya registrado':esc(r.n)}</span></button>`).join('');
   $('rg_list').querySelectorAll('canvas').forEach((cv2,i)=>drawFace(cv2.getContext('2d'),72,72,68,R[i],8))};
@@ -1198,7 +1207,7 @@ $('rg_ok').onclick=()=>{if(regSel<0)return;const go=()=>{me=regSel;sel=me;ls.set
  if(!ls.get('zr_helped')){ls.set('zr_helped','1');show('help')}else goHome()};if(typeof window.ZR_DB_URL==='string'&&DB)askNewPin(regSel,go);else go()};
 $('rg_back').onclick=()=>{drawTitle();show('title')};
 $('tplay').onclick=()=>{sfxInit();unlockVoice();sfx('start');goHome()};
-$('h_play').onclick=()=>{if(tallerLeft(me)>0){tallerScreen();return}startDay(me)};$('h_shop').onclick=()=>openShop('motos');$('h_vida').onclick=openVida;$('sh_back').onclick=goHome;$('sh_list').onclick=shopClick;$('sh_tabs').onclick=shopClick;$('vd_back').onclick=goHome;$('vd_shop').onclick=()=>openShop('casa');
+$('h_play').onclick=()=>{if(tallerLeft(me)>0){tallerScreen();return}startDay(me)};$('h_shop').onclick=()=>openShop('motos');$('h_vida').onclick=openVida;$('sh_back').onclick=goHome;$('sh_list').onclick=shopClick;$('sh_tabs').onclick=shopClick;$('vd_back').onclick=goHome;$('vd_life').onclick=e=>{const b=e.target.closest('.lfc.av');if(b)startLife(b.dataset.l)};$('vd_pin').onclick=()=>{if(typeof window.ZR_DB_URL!=='string'){toast('PIN','El PIN solo funciona en la versión del enlace de GitHub.');return}askNewPin(me)};$('vd_shop').onclick=()=>openShop('casa');
  $('vd_share').onclick=()=>{const A=jget('zr_album_'+me,[]);const t=R[me].a+' en Zippy Rush 🛵\n'+A.slice(0,8).map(a=>'· Día '+a.d+': '+a.t).join('\n');if(navigator.share)navigator.share({title:'Zippy Rush',text:t}).catch(()=>{});else{try{navigator.clipboard.writeText(t);toast('Listo','Copiado. Pégalo en el grupo.')}catch(e){}}};
  $('tr_list').onclick=tardeClick;$('bbag').onclick=openBag;$('toast').onclick=()=>$('toast').classList.toggle('open');$('h_story').onclick=()=>storyMenu();$('h_rank').onclick=()=>{sel=me;showRank()};$('h_moto').onclick=()=>openGarage(me);
 $('h_photo').onclick=()=>{$('fi').dataset.i=me;$('fi').click()};$('h_try').onclick=()=>{sel=Math.max(0,me);show('menu');cards()};$('h_help').onclick=()=>show('help');
@@ -1512,7 +1521,9 @@ function updMiniOld(dt){const g=G,p=g.p;g.t+=dt;g.shake=Math.max(0,g.shake-dt);
    else{p.walk=0;if(p.act){const a=p.act;p.act=null;p.dir=a.type==='cu'?Math.PI/2:-Math.PI/2;interact(a)}}}}
  updFx(dt)}
 function endMini(){const g=G;if(!g||g.mode!=='mini')return;const V=VISIT;VISIT=null;let note='';
- if(g.plan){const pl=PLANS.find(q=>q.id===g.plan);g.money=Math.max(0,Math.round(g.money*.5/100)*100);if(!PRACTICE)ls.set('zr_animo_'+sel,'1');mem('plan_'+g.plan,'Fue a '+pl.t.toLowerCase()+' '+pl.e);note='Te divertiste: mañana sales con ánimo (+10 % en el turno). '}
+ if(g.plan==='cita'){note=citaEnd(g)}
+ else if(g.plan){const pl=PLANS.find(q=>q.id===g.plan);g.money=Math.max(0,Math.round(g.money*.5/100)*100);if(!PRACTICE)ls.set('zr_animo_'+sel,'1');mem('plan_'+g.plan,'Fue a '+pl.t.toLowerCase()+' '+pl.e);note='Te divertiste: mañana sales con ánimo (+10 % en el turno). '}
+ else if(!V&&bizOf(sel)){g.money=Math.round(g.money*1.25/100)*100;note='⭐ Tu negocio propio: +25 %. '}
  else if(g.host!=null){g.money=Math.round(g.money*.6/100)*100;mem('visita_'+g.host,'Le ayudó a '+R[g.host].a+' en su camello 🤝');note='Compartiste con '+R[g.host].a+': te quedas con el 60 %. '}
  const b=best('zr_mini_',sel),nb=!V&&g.money>b;if(nb)ls.set('zr_mini_'+sel,g.money);addSav(g.money);if(g.money>=50000&&!V)unlock('camello');pushRank();
  if(V){result({title:g.plan?'Fin del plan':'Fin de la visita',alias:g.r.a+(g.host!=null?' · con '+R[g.host].a:''),br:note+'Lo de hoy ya está en tus ahorros: '+fmt(savOf(sel)),money:g.money,stats:g.M.stats(),rec:g.plan?'¡Qué plan!':'¡Buen trabajo en equipo!',b1:V.fromHome?['Volver al inicio',goHome]:[PRACTICE?'Volver al inicio':'Dormir y pasar al día '+(dayOf(sel)+1),nextDay]});return}
@@ -2249,7 +2260,7 @@ function openTarde(fromHome){if(me<0&&!PRACTICE)return;const i=sel,r=R[i],p=plan
  if(fromHome){const k='zr_vday_'+i;if(ls.get(k)===String(dayOf(i))){modal('Ya saliste hoy','Hoy ya fuiste donde un compañero. Mañana más.',[['Listo',null]]);return}}
  $('tr_t').textContent=fromHome?'Mientras arreglan la moto...':'4:00 PM · ¿Qué hacemos esta tarde?';
  $('tr_list').innerHTML=(fromHome?'':`<button class="trc main" data-a="mine"><i>💼</i><div><b>Mi camello</b><span>${esc(r.mini.title||r.job)}</span></div></button>`)+
-  `<button class="trc inv" data-a="plan" data-p="${p.id}"><i>${p.e}</i><div><b>${esc(R[p.h].a)} te invita: ${esc(p.t)}</b><span>"${esc(p.inv)}"</span></div></button>`+
+  (()=>{const rl=relOf(i);return rl&&rl.lvl>=3?`<button class="trc inv" data-a="cita"><i>💕</i><div><b>Salir con ${esc(rl.n)}</b><span>${rl.lvl>=4?'Tu novia':'Están saliendo'} · Cariño ${rl.pts||0}${dayOf(i)-(rl.last||0)>=5?' · ¡Hace rato no salen!':''}</span></div></button>`:''})()+`<button class="trc inv" data-a="plan" data-p="${p.id}"><i>${p.e}</i><div><b>${esc(R[p.h].a)} te invita: ${esc(p.t)}</b><span>"${esc(p.inv)}"</span></div></button>`+
   `<button class="trc" data-a="visit"><i>🤝</i><div><b>Visitar el camello de un compañero</b><span>Trabajan juntos. Te llevas el 60 % de lo que ganen.</span></div></button>`+
   `<button class="trc" data-a="plans"><i>🎉</i><div><b>Otros planes</b><span>Gimnasio, Fortnite, billar, picadito, paseo, karaoke...</span></div></button>`+
   (fromHome?`<button class="trc" data-a="home"><i>🏠</i><div><b>Volver al inicio</b><span></span></div></button>`:`<button class="trc" data-a="rest"><i>😴</i><div><b>Descansar</b><span>Pasar al día ${dayOf(i)+1}</span></div></button>`);
@@ -2259,6 +2270,7 @@ function tardeClick(e){const b=e.target.closest('.trc');if(!b)return;const fh=!!
  if(a==='rest'){nextDay();return}
  if(a==='home'){goHome();return}
  if(a==='plan'){startPlan(b.dataset.p,fh);return}
+ if(a==='cita'){openCita(fh);return}
  if(a==='visit'){$('tr_t').textContent='¿A quién vas a ayudar?';$('tr_list').innerHTML=R.map((r,k)=>k===i?'':`<button class="trc" data-a="vh" data-h="${k}"><i>${['💻','💘','🚧','💨','🔧','🥯','🍾'][k]||'🤝'}</i><div><b>${esc(r.a)}</b><span>${esc(r.job)}</span></div></button>`).join('')+`<button class="trc" data-a="back"><i>↩️</i><div><b>Volver</b><span></span></div></button>`;return}
  if(a==='plans'){$('tr_t').textContent='¿Qué plan?';$('tr_list').innerHTML=PLANS.filter(p=>p.h!==i).map(p=>`<button class="trc" data-a="plan" data-p="${p.id}"><i>${p.e}</i><div><b>${esc(p.t)}</b><span>"${esc(p.inv)}"</span></div></button>`).join('')+`<button class="trc" data-a="back"><i>↩️</i><div><b>Volver</b><span></span></div></button>`;return}
  if(a==='back'){openTarde(fh);return}
@@ -2269,7 +2281,238 @@ function startPlan(id,fh){const p=PLANS.find(q=>q.id===id);VISIT={plan:id,fromHo
  loading('6:00 PM · Plan',p.t,R[p.h].a+': "'+p.inv+'" · Si te diviertes, mañana sales con ánimo: +10 % en el turno.',newMini)}
 const PLAN_M=()=>({init(){},update(){},draw(){bgV('#1b1440','#3d2a7a')},down(){},move(){},up(){},hud:()=>['Plan',''],stats:()=>[[G.tw?G.tw.n:0,'jugadas'],[fmt(G.money),'ganado']]});
 
-function newMini(){const r=R[sel];areaFit();try{toastClear()}catch(e){}const V=VISIT,pl=V&&V.plan?PLANS.find(q=>q.id===V.plan):null,job=pl?'plan_'+pl.id:(V&&V.host!=null?R[V.host].mini.job:r.mini.job);
+// ===================== MOTOS NUEVAS =====================
+MODELS.push(['Bajaj Boxer CT 125',125,'calle','#1d1f33'],['TVS Raider 125',125,'calle','#e63946'],['Hero Hunk 125R',125,'naked','#f39c12'],['Suzuki DR 150',150,'enduro','#f1f2f6'],['Yamaha XTZ 150',150,'enduro','#2e86de'],['Honda XR 190L',184,'enduro','#c0392b'],
+ ['Bajaj Pulsar NS 160',160,'naked','#7f8c8d'],['Honda CB 190R',184,'naked','#c0392b'],['Yamaha R15',155,'deportiva','#2e86de'],['Suzuki Gixxer 250',250,'deportiva','#1d1f33'],['Bajaj Pulsar NS 400Z',373,'naked','#16a34a'],['Bajaj Dominar 400',373,'touring','#1d1f33'],
+ ['Suzuki V-Strom 250',250,'touring','#f39c12'],['Royal Enfield Classic 350',349,'clasica','#6a040f'],['Royal Enfield Himalayan 450',452,'touring','#7f8c8d'],['KTM Duke 390',399,'naked','#f39c12'],['Kawasaki Ninja 400',399,'deportiva','#16a34a'],['Yamaha XMAX 300',292,'scooter','#7f8c8d'],['Super Soco CUx eléctrica',110,'electrica','#f1f2f6']);
+Object.assign(MPRICE,{'Bajaj Boxer CT 125':5900000,'TVS Raider 125':6600000,'Hero Hunk 125R':6900000,'Suzuki DR 150':9900000,'Yamaha XTZ 150':11900000,'Honda XR 190L':12500000,'Bajaj Pulsar NS 160':10400000,'Honda CB 190R':12900000,'Yamaha R15':17900000,'Suzuki Gixxer 250':17500000,'Bajaj Pulsar NS 400Z':18200000,'Bajaj Dominar 400':21900000,'Suzuki V-Strom 250':22900000,'Royal Enfield Classic 350':21500000,'Royal Enfield Himalayan 450':30900000,'KTM Duke 390':29900000,'Kawasaki Ninja 400':33900000,'Yamaha XMAX 300':28900000,'Super Soco CUx eléctrica':8900000});
+MTYPES.push(['naked','Naked'],['touring','Aventura'],['clasica','Clásica'],['electrica','Eléctrica']);
+const MTNAME={calle:'Calle',scooter:'Scooter',enduro:'Enduro',deportiva:'Deportiva',naked:'Naked',touring:'Aventura',clasica:'Clásica',electrica:'Eléctrica'};
+function drawMotoX(c,t,mc){const bg=w=>{const q=c.createLinearGradient(-w,0,w,0);q.addColorStop(0,shade(mc,-45));q.addColorStop(.5,mc);q.addColorStop(1,shade(mc,-45));return q};c.save();
+ if(t==='naked'){c.fillStyle='#1a1a1a';rr(c,-7,-56,14,26,6);c.fill();rr(c,-9,24,18,28,7);c.fill();
+  c.strokeStyle='#ff7a1a';c.lineWidth=2.5;c.beginPath();c.moveTo(-9,-20);c.lineTo(-12,20);c.moveTo(9,-20);c.lineTo(12,20);c.stroke();
+  c.fillStyle=bg(16);c.beginPath();c.moveTo(-15,-30);c.quadraticCurveTo(0,-42,15,-30);c.lineTo(13,-4);c.quadraticCurveTo(0,4,-13,-4);c.closePath();c.fill();
+  c.fillStyle='#2b2b2b';rr(c,-8,-2,16,22,5);c.fill();c.fillStyle=mc;c.beginPath();c.moveTo(-6,20);c.lineTo(6,20);c.lineTo(3,34);c.lineTo(-3,34);c.closePath();c.fill();
+  c.fillStyle='#333';c.beginPath();c.moveTo(-8,-43);c.lineTo(8,-43);c.lineTo(5,-34);c.lineTo(-5,-34);c.closePath();c.fill();c.fillStyle='#cfefff';rr(c,-6,-48,12,4,2);c.fill();
+  c.fillStyle='rgba(255,255,255,.35)';rr(c,-2,-30,4,18,2);c.fill();c.fillStyle='#2b2b2b';rr(c,-25,-33,50,5,2.5);c.fill();ell(c,-26,-37,4,3);c.fill();ell(c,26,-37,4,3);c.fill()}
+ else if(t==='touring'){c.fillStyle='#1a1a1a';rr(c,-7,-58,14,28,6);c.fill();rr(c,-8,24,16,28,6);c.fill();
+  c.fillStyle='#3a3f4a';rr(c,-28,2,11,28,4);c.fill();rr(c,17,2,11,28,4);c.fill();c.fillStyle='#8a919c';c.fillRect(-27,8,9,2);c.fillRect(18,8,9,2);
+  c.fillStyle=bg(18);rr(c,-18,-40,36,66,14);c.fill();
+  c.fillStyle='rgba(170,210,240,.6)';c.beginPath();c.moveTo(-13,-44);c.quadraticCurveTo(0,-58,13,-44);c.lineTo(10,-36);c.lineTo(-10,-36);c.closePath();c.fill();
+  c.fillStyle='#fff8d0';ell(c,-5,-46,3,2.5);c.fill();ell(c,5,-46,3,2.5);c.fill();c.fillStyle='#2b2b2b';rr(c,-10,-12,20,26,6);c.fill();c.fillStyle='rgba(255,255,255,.3)';rr(c,-3,-34,6,18,3);c.fill();
+  c.fillStyle='#2b2b2b';rr(c,-28,-33,56,5,2.5);c.fill();c.fillStyle='#555';rr(c,-31,-38,7,10,2);c.fill();rr(c,24,-38,7,10,2);c.fill()}
+ else if(t==='clasica'){c.fillStyle='#222';rr(c,-7,-56,14,26,7);c.fill();rr(c,-8,24,16,28,7);c.fill();
+  c.fillStyle=shade(mc,-20);rr(c,-9,-52,18,13,6);c.fill();rr(c,-10,30,20,16,7);c.fill();
+  c.fillStyle=bg(14);ell(c,0,-18,14,17);c.fill();c.fillStyle='#d4af37';c.fillRect(-1,-34,2,32);
+  c.fillStyle='#5a3a22';rr(c,-9,-2,18,16,7);c.fill();rr(c,-8,16,16,12,6);c.fill();
+  c.fillStyle='#ccd2da';c.beginPath();c.arc(0,-41,7,0,PI2);c.fill();c.fillStyle='#fff8d0';c.beginPath();c.arc(0,-41,4.5,0,PI2);c.fill();
+  c.strokeStyle='#ccd2da';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(-24,-30);c.quadraticCurveTo(0,-37,24,-30);c.stroke();c.fillStyle='#ccd2da';c.beginPath();c.arc(-25,-34,4,0,PI2);c.arc(25,-34,4,0,PI2);c.fill()}
+ else if(t==='electrica'){c.fillStyle='#222';rr(c,-6,-50,12,20,6);c.fill();rr(c,-7,26,14,20,6);c.fill();
+  c.fillStyle=bg(14);rr(c,-14,-40,28,64,12);c.fill();c.fillStyle='#00e5ff';c.globalAlpha*=.65+.35*Math.sin(performance.now()/160);rr(c,-12,-6,3,26,1.5);c.fill();rr(c,9,-6,3,26,1.5);c.fill();c.restore();c.save();
+  c.fillStyle='#2b2b2b';rr(c,-9,-8,18,26,6);c.fill();c.fillStyle='#00e5ff';c.font='800 10px system-ui';c.textAlign='center';c.fillText('⚡',0,-18);
+  c.fillStyle='#e8fbff';ell(c,0,-42,8,3);c.fill();c.fillStyle='#2b2b2b';rr(c,-21,-34,42,5,2.5);c.fill();ell(c,-22,-38,4,3);c.fill();ell(c,22,-38,4,3);c.fill()}
+ c.restore()}
+function motoPreview(cv,m){const c=cv.getContext('2d'),w=cv.width;c.clearRect(0,0,w,w);c.save();c.translate(w/2,w/2);c.rotate(-Math.PI/2);c.scale(w/135,w/135);drawMoto(c,{c:m[3],moto:{m:m[0],t:m[2],c:m[3]}},false);c.restore()}
+
+// ===================== VIVIENDA =====================
+const VIV=[['pieza','Pieza en arriendo','🛏️',0,180000,'Una pieza donde doña Gladys, con baño compartido.'],
+ ['estudio','Apartaestudio','🏢',1500000,300000,'Tu propio espacio: cocinita, baño y ventana a la calle. Pagas depósito y trasteo.'],
+ ['apto','Apartamento de 2 alcobas','🏬',3200000,450000,'Sala, cocina, dos piezas y parqueadero para la moto. Pagas depósito y trasteo.'],
+ ['casa','Casa propia','🏡',40000000,380000,'Pagas la cuota inicial y el resto en cuotas al banco cada semana. ¡Es tuya!']];
+const vivOf=i=>Math.min(3,Math.max(0,+(ls.get('zr_viv_'+i)||0)));
+CASA.push(['perro','Adoptar un perrito','🐶',250000],['plantas','Plantas','🪴',60000],['cafetera','Cafetera','☕',180000],['pesas','Pesas para la casa','🏋️',350000]);
+function gastosOf(i){let g=VIV[vivOf(i)][4];const r=relOf(i);if(r&&r.lvl>=5)g=Math.round(g*.75/1000)*1000;if(casaOf(i).perro)g+=30000;return g}
+
+// ===================== PAREJA =====================
+const REL_LVL=['Soltero','La conociste','Hablando','Saliendo','Novios','Viven juntos'];
+const relOf=i=>jget('zr_rel_'+i,null);
+function relSet(i,o){const r=Object.assign(relOf(i)||{},o);jset('zr_rel_'+i,r);if(r.n&&r.f)NPCF[r.n]=r.f;return r}
+function newPartner(i){const used=new Set(R.map(q=>q.n.split(' ')[0]));const n=shuf(GIRL_NAMES.filter(x=>!/\./.test(x)&&!used.has(x)))[0];
+ const f={fem:1,eye:pick(['#6b4423','#3f6b3a','#3b2414','#2f5d8a']),skin:pick(['#e0ac82','#f1c9a5','#b47a52','#d9a47a','#c98b5e','#8d5a3b']),hair:pick(['#2a1a12','#6b3e1f','#141414','#b07a3c','#3a2416']),style:pick(['long','long','pony','rulos']),shirt:pick(['#e63946','#264653','#f77f00','#2a9d8f','#8b5cf6','#ec4899']),lips:1,smile:.6};
+ const d=dayOf(i);return relSet(i,{n,f,lvl:1,pts:0,met:d,last:d,dates:0,neg:0})}
+function relPts(i,v){const r=relOf(i);if(!r||!r.lvl)return 0;r.pts=Math.max(0,(r.pts||0)+v);jset('zr_rel_'+i,r);return v}
+const PCHAT=['¿Ya almorzaste? 🥺','Cuídate en esa moto, ¿oíste?','Mándame foto de lo que estás haciendo','Te vi en línea y no me escribiste 🙄','¿A qué hora sales? Te tengo una sorpresa','Hoy soñé contigo jajaja','Mi mamá pregunta que cuándo vienes a almorzar','No te demores, que hoy hay novela','¿Ya echaste gasolina? No te me vares','Te extraño, domiciliario 😘','¿Esa que te saludó en la base quién es? 🤨','Tráeme un pandebono cuando pases'];
+function lifeRideStart(){const g=G;if(!g||PRACTICE)return;const r=relOf(sel);if(r&&r.lvl>=2&&Math.random()<.55)g.drip.splice(1,0,['💬 '+r.n,pick(PCHAT),false,'mujer'])}
+
+// cita: escoge el lugar
+const CPLACES=[['Perro caliente en el parque principal','🌭',25000,0],['Cine en San Nicolás','🍿',70000,3],['Comida en Llanogrande','🍝',140000,6],['Paseo a Guatapé','⛰️',220000,9]];
+const CITA={id:'cita',h:null,t:'Cita',e:'💕'};
+function openCita(fh){const r=relOf(sel);if(!r)return;modal('💕 Salir con '+r.n,'¿Pa’ dónde la invitas? Lo pagas de tus ahorros ('+fmt(savOf(sel))+').',[...CPLACES.map((p,k)=>[p[1]+' '+p[0]+' · '+fmt(p[2]),()=>{if(savOf(sel)<p[2]){$('mdl_x').textContent='No te alcanza. Escoge algo más barato o trabaja más.';buzz(60);return true}startCita(k,fh);return true}]),['Hoy no',()=>{openTarde(fh);return true},'sec']])}
+function startCita(k,fh){const r=relOf(sel),p=CPLACES[k];const kk=sel;addSav(-p[2]);VISIT={plan:'cita',place:k,fromHome:fh};
+ TWD.plan_cita.ok=[[r.n,'Jajaja, usted sí es bobo 😂'],[r.n,'Me encanta cuando hace eso'],[r.n,'¿Sabe qué? La estoy pasando muy rico'],['yo','Creo que voy bien, creo...'],['Señora de la mesa de al lado','Qué parejita tan linda'],[r.n,'Guarde el celular y míreme a mí']];
+ TWD.plan_cita.bad=[[r.n,'¿Me está escuchando o qué? 🙄'],[r.n,'Ese chiste no me dio risa'],['yo','Uy, la embarré...'],[r.n,'¿Esa de quién es la llamada?']];
+ TWD.plan_cita.ph=[[p[0],'Arrancó la cita. ¡Pilas pues!',''],['Ya hay confianza','Todo vale DOBLE por 15 segundos.','x'],['El final de la noche','Último empujón: +10 segundos.','t']];
+ TWD.plan_cita.dec=[{w:r.n,t:'La pregunta',x:'"¿Y usted qué quiere en la vida?"',o:[['"Tener mi propia casa y una moto bacana"',{x:8,r:'Le gustó que tenga metas.'}],['"Ahorita solo quiero un perro caliente"',{rnd:[{t:5,r:'Se rió duro. Punto para usted.'},{m:-1500,r:'No le dio risa.'}]}]]},
+  {w:'El celular',t:'Te escribe Juan Camilo',x:'"Mañana a las 8 en punto, ¿oyó?"',o:[['Contestar rapidito',{m:-1000,r:'A ella no le gustó que sacara el celular.'}],['Guardar el celular',{x:10,r:'Ella se dio cuenta. Bien hecho.'}]]}];
+ loading('7:00 PM · Cita',p[1]+' '+p[0],'Vas a salir con '+r.n+'. Haz que la pase bueno: te gana cariño.',newMini)}
+function citaEnd(g){const i=sel,r=relOf(i),k=(VISIT&&VISIT.place)||0;const gain=Math.max(3,Math.min(16,Math.round(g.money/1800)))+CPLACES[k][3];relPts(i,gain);relSet(i,{last:dayOf(i),dates:(r.dates||0)+1,neg:0});
+ if(!PRACTICE)ls.set('zr_animo_'+i,'1');mem('cita_'+(r.dates||0),'Salió con '+r.n+': '+CPLACES[k][0].toLowerCase()+' '+CPLACES[k][1]);g.money=0;return 'Cariño con '+r.n+': +'+gain+' (ahora '+relOf(i).pts+'). Mañana sales con ánimo: +10 % en el turno. '}
+
+// ===================== NEGOCIO PROPIO (sueño de cada uno) =====================
+const DREAM=[{t:'El primer cliente',biz:'agencia de bots',bg:'local',who:'Doña Marleny',hi:'"Me dijeron que usted hace robots que contestan el WhatsApp. Yo vendo arepas y no doy abasto con los mensajes."',inv:'comprar un portátil mejor y pagar el n8n',win:'El bot de doña Marleny contesta solo y le recomienda a usted con todas las vecinas.'},
+ {t:'El galán sienta cabeza',biz:'escuela de conquista',bg:'fiesta',who:'Un pelado del barrio',hi:'"Parce, enséñeme a hablarles a las muchachas. Le pago."',inv:'alquilar un salón y hacer volantes',win:'Las clases se llenan. Juanfer cobra por enseñar lo que antes hacía gratis.'},
+ {t:'Maestro de obra',biz:'cuadrilla propia',bg:'obra',who:'Don Ramiro',hi:'"Mijo, me salió un contrato grande y usted es el único que no me roba el cemento. ¿Arma su propia cuadrilla?"',inv:'comprar herramienta y pagar la primera semana a la cuadrilla',win:'La cuadrilla trabaja juiciosa. Ya le dicen "ingeniero" aunque no sea.'},
+ {t:'El local legal',biz:'tienda de vapeadores con papeles',bg:'local',who:'El de la Cámara de Comercio',hi:'"Si quiere vender legal, registre el negocio, pida cédula a todos y ponga el aviso de solo mayores de edad."',inv:'registrar el negocio y arrendar un local pequeño',win:'Tienda legal, con cámara, cédula y factura. Nada de vender a pelados del colegio.'},
+ {t:'El taller propio',biz:'taller de motos',bg:'taller',who:'El mecánico viejo',hi:'"Ya estoy cansado, mijo. Le vendo la herramienta y le dejo los clientes. Usted tiene buena mano."',inv:'comprar la herramienta y pagar el arriendo del local',win:'Las motos de toda la base pasan por su taller. "Dame vapo" ahora es el lema del negocio.'},
+ {t:'La panadería propia',biz:'panadería',bg:'pan',who:'Doña Rosa',hi:'"Mijo, sus pandebonos son mejores que los míos. Le alquilo el horno de la esquina."',inv:'alquilar el horno y comprar harina y queso',win:'A las 6 de la mañana hay fila. "¿Pa’ dónde vamos ahorita?" Pa’ la panadería de Antony.'},
+ {t:'La licorera propia',biz:'licorera',bg:'licor',who:'El dueño de la licorera',hi:'"Que lo que, mi rey. Me voy pa’ la costa y le traspaso el negocio. ¿Le entra?"',inv:'pagar el traspaso y llenar la nevera',win:'La licorera de César está todo fino: domicilios toda la noche y cédula a todo el que compra.'}];
+const dreamOf=i=>DREAM[i]||{t:'Mi propio negocio',biz:'negocio propio',bg:'local',who:'Un cliente',hi:'"Usted es juicioso. ¿Por qué no monta su propio negocio?"',inv:'arrancar el negocio',win:'El negocio arranca bien.'};
+const bizOf=i=>+(ls.get('zr_biz_'+i)||0);
+
+// ===================== CAPÍTULOS DE VIDA =====================
+const lifeOf=i=>jget('zr_life_'+i,{done:[],seen:[]});
+function lifeDone(i,id){const L=lifeOf(i);if(!L.done.includes(id))L.done.push(id);jset('zr_life_'+i,L)}
+const isDone=(i,id)=>lifeOf(i).done.includes(id);
+function sv(i,v){const k=sel;sel=i;addSav(v);sel=k}
+const E=(title,txt,apply)=>({end:1,num:1,title,txt,apply});
+const LIFE=[
+ {id:'pieza',e:'🛏️',t:'La pieza de doña Gladys',hint:'Desde el día 2',cond:i=>dayOf(i)>=2,build:i=>{const r=R[i];return{title:'La pieza de doña Gladys',start:'a',n:{
+  a:{bg:'casa',cap:'Capítulo · La pieza',who:NAR,txt:'6:40 a.m. La pieza de '+r.a+' mide tres por tres. Una cama, un bombillo, un clavo para colgar la chaqueta de Zippy. Alguien toca la puerta.',go:'b'},
+  b:{bg:'casa',who:'Doña Gladys',fx:'shake',txt:'"Mijo, buenos días. Le recuerdo que el arriendo es el lunes. Y que el baño es compartido: ¡no se me demore una hora como ayer!"',ch:[['"Tranquila, doña Gladys, el lunes le pago"','c',f=>f.ok=1],['"¿Me fía una semanita?"','d'],['Hacerse el dormido','e']]},
+  c:{bg:'casa',who:'Doña Gladys',txt:'"Así me gusta, juicioso. Tome, le guardé un tinto y una arepa."',go:'f'},
+  d:{bg:'casa',who:'Doña Gladys',txt:'"¿Fiado? Mijo, yo también tengo que pagar servicios. Bueno... una semanita, pero me lava la loza del domingo."',go:'f'},
+  e:{bg:'casa',who:NAR,txt:'Doña Gladys toca tres veces más. Al final deja una nota por debajo de la puerta: "SÉ QUE ESTÁ DESPIERTO".',go:'f'},
+  f:{bg:'casa',who:'yo',txt:'"Algún día voy a tener mi propio apartamento... con baño solo pa’ mí. Y nevera. Y una cama donde quepan los pies."',ch:[['Empezar a ahorrar en serio','g1',f=>f.ah=1],['Primero disfrutar, que la vida es una','g2']]},
+  g1:E('El plan de ahorro','Pegó en la pared una hoja: "Meta: apartaestudio". Cada peso cuenta.',(f,i)=>{if(f.ok)sv(i,3000);return 'Ahora en la 🛒 Tienda → 🏠 Casa puedes mudarte a un apartaestudio, un apartamento o hasta tu casa propia.'}),
+  g2:E('La vida es una','Se compró un perro caliente con todo de desayuno. No se arrepiente de nada.',(f,i)=>{if(!PRACTICE)ls.set('zr_animo_'+i,'1');return 'Mañana sales con ánimo (+10 %). En la 🛒 Tienda → 🏠 Casa puedes mudarte cuando tengas con qué.'})}}}},
+ {id:'conocer',e:'💘',t:'Alguien especial',hint:'Desde el día 4, si estás soltero',cond:i=>dayOf(i)>=4&&!relOf(i),build:i=>{const r=R[i],p=newPartnerPreview(i);return{title:'Alguien especial',start:'a',n:{
+  a:{bg:'calle',cap:'Capítulo · Alguien especial',who:NAR,txt:'Último pedido del día: dos empanadas y una gaseosa para un conjunto en El Porvenir. '+r.a+' toca el citófono.',go:'b'},
+  b:{bg:'casa',who:p.n,txt:'"¡Ay, hola! Qué rápido llegó. Perdone que salí en pijama, es que llevo todo el día estudiando para un parcial."',ch:[['"Tranquila, la pijama le queda bonita"','c',f=>f.p=2],['"Son $14.000, ¿efectivo o Nequi?"','d',f=>f.p=0],['Hacer un chiste de las empanadas','e',f=>f.p=1]]},
+  c:{bg:'casa',who:p.n,txt:'"Jajaja, ¿usted es así de lanzado con todas las clientas?"',ch:[['"Solo con las que estudian a esta hora"','f',f=>f.p+=1],['Ponerse rojo y no decir nada','f']]},
+  d:{bg:'casa',who:p.n,txt:'"Nequi... listo, ya le mandé. Gracias, eh. Cuídese en esa moto."',ch:[['"¿Me regala su número, por si se le antojan más empanadas?"','f',f=>f.p+=2],['"Gracias, que le vaya bien en el parcial"','g']]},
+  e:{bg:'casa',who:p.n,txt:'"¡Jajajaja! No, ese chiste estuvo malísimo... pero me dio risa."',go:'f'},
+  f:{bg:'casa',who:NAR,txt:'Ella se queda mirando el celular un segundo... y le dicta un número. "Por si se me antojan más empanadas", dice, y cierra la puerta riéndose.',go:'h'},
+  g:{bg:'calle',who:NAR,txt:'Ya en la moto, '+r.a+' se da cuenta de que en el pedido venía una nota: "Gracias por llegar tan rápido 🙂 — '+p.n+'". Y un número.',go:'h'},
+  h:E('Tienes un número nuevo','Guardó el contacto como "'+p.n+' empanadas 🥟". Ahora toca escribirle sin parecer intenso.',(f,i)=>{const q=newPartner(i);relSet(i,{n:p.n,f:p.f,lvl:2,pts:5+(f.p||0)*3});mem('conocer','Conoció a '+p.n+' en un domicilio 💘');return '💕 Estás hablando con '+p.n+'. Se viene un capítulo nuevo: la primera salida.'})}}}},
+ {id:'primera',e:'🌭',t:'La primera salida',hint:'Cuando estés hablando con alguien',cond:i=>{const r=relOf(i);return r&&r.lvl===2},build:i=>{const r=R[i],p=relOf(i);return{title:'La primera salida',start:'a',n:{
+  a:{bg:'calle',cap:'Capítulo · La primera salida',who:NAR,txt:'Sábado, 7 p.m. Parque principal de Rionegro. '+r.a+' se bañó dos veces, se echó medio frasco de loción y lavó la moto.',go:'b'},
+  b:{bg:'calle',who:p.n,txt:'"¡Hola! Huele como a... ¿a almacén de perfumes?"',ch:[['"Es la loción de mi papá, me la prestó"','c',f=>f.p=2],['"Es que vengo del trabajo, perdone"','c',f=>f.p=1]]},
+  c:{bg:'calle',who:p.n,txt:'"Jajaja, tranquilo. ¿Qué hacemos?"',ch:[['Perro caliente con todo en la esquina','d',f=>f.p+=2],['Helado y caminar por el parque','d',f=>f.p+=2],['Invitarla a ver una película en la pieza','x']]},
+  x:{bg:'calle',who:p.n,txt:'"¿En la pieza? Ay no, muy rápido usted. Mejor un helado."',go:'d'},
+  d:{bg:'calle',who:NAR,txt:'Hablan de todo: de los clientes que no dan propina, de su parcial, de que a ella le dan miedo las motos pero le gustan.',ch:[['Contarle su sueño','e',f=>f.p+=2],['Hablar solo de motos durante una hora','e',f=>f.p-=1]]},
+  e:{bg:'noche',who:p.n,txt:'"Me la pasé muy bien. ¿Me lleva a la casa? Pero despacio, ¿oyó?"',go:'f'},
+  f:E('Saliendo','Despacio, como ella dijo. Cuando se bajó le dio un beso en el cachete y salió corriendo.',(f,i)=>{relSet(i,{lvl:3,last:dayOf(i)});relPts(i,10+(f.p||0)*2);mem('primera','Primera salida con '+p.n+' en el parque 🌭');return '💕 Ahora están saliendo. Después del turno, en "¿Qué hago esta tarde?", puedes invitarla a salir y ganar cariño.'})}}}},
+ {id:'novios',e:'💍',t:'¿Quiere ser mi novia?',hint:'Saliendo y con 60 de cariño',cond:i=>{const r=relOf(i);return r&&r.lvl===3&&r.pts>=60},build:i=>{const r=R[i],p=relOf(i);return{title:'¿Quiere ser mi novia?',start:'a',n:{
+  a:{bg:'noche',cap:'Capítulo · La pregunta',who:NAR,txt:'Llevan semanas saliendo. Los compañeros de la base ya se dieron cuenta, porque '+r.a+' sonríe cada vez que le vibra el celular.',go:'b'},
+  b:{bg:'base',who:'Miguel',txt:'"Careespátula, ¿y qué? ¿Ya le preguntó o va a esperar a que se la quite un rappitendero?"',ch:[['"Hoy le pregunto"','c'],['"Me da susto, parce"','b2']]},
+  b2:{bg:'base',who:'Sebastián',txt:'"Deje la maricada. Pregúntele hoy o le pregunto yo por usted."',go:'c'},
+  c:{bg:'noche',who:NAR,txt:'Esa noche, en la puerta del conjunto de ella...',ch:[['Llevarle flores y un pandebono','d',f=>f.p=3],['Preguntarle con un sticker por WhatsApp','d2',f=>f.p=0],['Escribirlo en una caja de Zippy','d',f=>f.p=2]]},
+  d2:{bg:'noche',who:p.n,fx:'phone',txt:'"¿En serio me está preguntando por sticker? 🙄 ... Venga y me lo pregunta en la cara."',go:'d'},
+  d:{bg:'noche',who:'yo',txt:'"'+p.n+'... ¿quiere ser mi novia?"',go:'e'},
+  e:{bg:'noche',who:p.n,txt:'"Pensé que nunca me lo iba a preguntar. ¡Obvio que sí, bobo!"',go:'f'},
+  f:E('Novios','Ya es oficial. Hasta le cambió el nombre en el celular: "'+p.n+' ❤️".',(f,i)=>{relSet(i,{lvl:4,last:dayOf(i)});relPts(i,10+(f.p||0)*2);mem('novios','Se volvió novio de '+p.n+' 💍');return '💕 Ahora son novios. Ojo: si pasas más de 7 días sin invitarla a salir, se pone brava.'})}}}},
+ {id:'moto',e:'🏍️',t:'Moto nueva, vida nueva',hint:'Cuando compres otra moto',cond:i=>{const o=jget('zr_own_'+i,null);return !!(o&&o.length&&DMOTO[i]&&!o.includes(DMOTO[i][0]))},build:i=>{const r=R[i],m=R[i].moto.m;return{title:'Moto nueva, vida nueva',start:'a',n:{
+  a:{bg:'base',cap:'Capítulo · Moto nueva',who:NAR,txt:r.a+' llega a la base en la '+m+'. Todos dejan de hacer lo que estaban haciendo.',go:'b'},
+  b:{bg:'base',who:'Juan Camilo',txt:'"Uy, ¿y esa nave? ¿Se ganó el baloto o qué? Pilas, que con moto nueva no hay excusa pa’ llegar tarde."',go:'c'},
+  c:{bg:'base',who:'Juanfer',txt:'"Parce, préstemela pa’ una vuelta... Yo toda esa plata no la tengo, pero cuidarla sí la cuido."',ch:[['Prestársela una vuelta a la manzana','d1'],['"Ni de riesgos, mi moto no se presta"','d2'],['Llevarla a que la bendiga el padre','d3']]},
+  d1:{bg:'calle',who:NAR,txt:'Juanfer da la vuelta... y vuelve con dos números de muchachas nuevos. La moto, intacta. Increíble.',go:'z1'},
+  d2:{bg:'base',who:'Santiago',txt:'"Bien hecho. Moto, novia y cepillo de dientes no se prestan. Dame vapo."',go:'z2'},
+  d3:{bg:'calle',who:'El padre de la parroquia',txt:'"Que esta moto lo lleve y lo traiga con bien. Y que no se le ponche. Amén. Son $10.000 de la limosna, mijo."',go:'z3'},
+  z1:E('Juanfer feliz','La moto quedó oliendo a loción de Juanfer por tres días.',(f,i)=>{mem('moto_cap','Estrenó la '+m+' en la base 🏍️');return 'Juanfer le debe un favor.'}),
+  z2:E('Mi moto es mía','Nadie toca la nave. Ni con la mirada.',(f,i)=>{mem('moto_cap','Estrenó la '+m+' en la base 🏍️');return ''}),
+  z3:E('Moto bendecida','Dicen que las motos bendecidas no se ponchan. Ya veremos.',(f,i)=>{sv(i,-10000);const ms=msOf(i);ms.estado=100;ls.set('zr_ms_'+i,JSON.stringify(ms));mem('moto_cap','Bendijo la '+m+' en la parroquia 🙏');return 'Moto al 100 %. -$10.000 de limosna.'})}}}},
+ {id:'mudanza',e:'📦',t:'El trasteo',hint:'Cuando te mudes',cond:i=>vivOf(i)>=1,build:i=>{const r=R[i],v=VIV[vivOf(i)],h=R[(i+2)%R.length],h2=R[(i+4)%R.length];return{title:'El trasteo',start:'a',n:{
+  a:{bg:'casa',cap:'Capítulo · El trasteo',who:NAR,txt:'Día de trasteo. '+r.a+' se va de donde doña Gladys a su '+v[1].toLowerCase()+'. Todo lo que tiene cabe en tres cajas de Zippy y una bolsa.',go:'b'},
+  b:{bg:'casa',who:'Doña Gladys',txt:'"Ay, mijo, se me va... Tome, le empaqué unos tamales. Y devuélvame la llave, ¿oyó?"',go:'c'},
+  c:{bg:'calle',who:h.n.split(' ')[0],txt:'"Llegué a ayudarle. ¿Esto cómo lo vamos a llevar en dos motos?"',ch:[['Amarrar el colchón encima de la moto','d1'],['Pagar un camioncito ($60.000)','d2',f=>f.cam=1]]},
+  d1:{bg:'calle',who:NAR,txt:'El colchón va amarrado con cabuya. En la glorieta se dobla como un taco. Un agente de tránsito los ve... y se ríe tanto que los deja ir.',go:'e'},
+  d2:{bg:'calle',who:NAR,txt:'El del camioncito llega una hora tarde, pero llega. Todo sube en un viaje.',go:'e'},
+  e:{bg:'casa',who:h2.n.split(' ')[0],txt:'"¡Quedó bacano el sitio, parce! ¿Y la fiesta de inauguración pa’ cuándo?"',ch:[['"Hoy mismo: pizza para todos"','z1'],['"Cuando tenga muebles, jaja"','z2']]},
+  z1:E('Inauguración','Cinco domiciliarios, dos pizzas y un parlante prestado. La mejor noche del mes.',(f,i)=>{sv(i,-(f.cam?60000:0)-45000);if(!PRACTICE)ls.set('zr_animo_'+i,'1');mem('mudanza','Se mudó a su '+v[1].toLowerCase()+' 📦');return '-'+fmt((f.cam?60000:0)+45000)+'. Mañana sales con ánimo (+10 %).'}),
+  z2:E('Hogar, dulce hogar','Primera noche en su propio espacio. Durmió como un bebé.',(f,i)=>{if(f.cam)sv(i,-60000);mem('mudanza','Se mudó a su '+v[1].toLowerCase()+' 📦');return f.cam?'-$60.000 del camioncito.':''})}}}},
+ {id:'milo',e:'💸',t:'Milo viene a cobrar',hint:'Si le debes plata a Milo',cond:i=>deudaOf(i)>0,build:i=>{const r=R[i],d=deudaOf(i);return{title:'Milo viene a cobrar',start:'a',n:{
+  a:{bg:'base',cap:'Capítulo · La deuda',who:NAR,txt:'Milo aparece en la base con una libretica. En la libretica está el nombre de '+r.a+'. Subrayado dos veces.',go:'b'},
+  b:{bg:'base',who:'Milo',txt:'"¡Páguenme! Usted me debe '+fmt(d)+'. Yo soy buena gente, pero mi libretica no."',ch:[['Pagarle la mitad ya','c1',f=>f.p=1],['"El viernes le pago, palabra"','c2'],['Esconderse detrás de Sebastián','c3']]},
+  c1:{bg:'base',who:'Milo',txt:'"Eso, así sí. El resto se lo voy descontando de lo que gane. Usted es de los serios."',go:'z1'},
+  c2:{bg:'base',who:'Milo',txt:'"¿Palabra? La última vez que me dieron palabra fue Juanfer y todavía lo estoy buscando."',go:'z2'},
+  c3:{bg:'base',who:'Sebastián',txt:'"Deje la maricada, que yo no soy pared. Pague, que a Milo hay que pagarle."',go:'z2'},
+  z1:E('Medio pagado','Milo tachó la mitad del nombre en la libretica.',(f,i)=>{const s=savOf(i),pay=Math.min(s,Math.round(d/2));sv(i,-pay);ls.set('zr_deuda_'+i,String(Math.max(0,deudaOf(i)-pay)));return 'Le pagaste '+fmt(pay)+' a Milo. Debes '+fmt(deudaOf(i))+'.'}),
+  z2:E('Sigue en la libretica','Milo se fue, pero se le vio la libretica asomada en el bolsillo.',(f,i)=>'Debes '+fmt(deudaOf(i))+'. Se descuenta de lo que ganes.')}}}},
+ {id:'suegra',e:'👵',t:'Conociendo a la suegra',hint:'Novios y con 100 de cariño',cond:i=>{const r=relOf(i);return r&&r.lvl===4&&r.pts>=100},build:i=>{const r=R[i],p=relOf(i);return{title:'Conociendo a la suegra',start:'a',n:{
+  a:{bg:'casa',cap:'Capítulo · La suegra',who:NAR,txt:'Domingo, 12:30. Almuerzo en la casa de '+p.n+'. La mamá cocinó sancocho. El papá limpia una escopeta de mentiras... ¿o de verdad?',go:'b'},
+  b:{bg:'casa',who:'La suegra',txt:'"Mucho gusto, mijo. Así que usted es el de las empanadas. ¿Y usted a qué se dedica, aparte de domicilios?"',ch:[['Hablarle de su sueño con orgullo','c',f=>f.p=3],['"A rodar, señora, a rodar"','c',f=>f.p=1],['"A querer a su hija"','c2',f=>f.p=2]]},
+  c2:{bg:'casa',who:'El suegro',txt:'"Ajá. Muy bonito. ¿Y eso paga arriendo?"',go:'c'},
+  c:{bg:'casa',who:'La suegra',txt:'"Bueno... sírvase más sancocho, que está muy flaquito. ¿Le gusta el aguacate?"',ch:[['Repetir sancocho dos veces','d',f=>f.p+=2],['"No, gracias, estoy lleno"','d']]},
+  d:{bg:'casa',who:p.n,txt:'"Mi mamá dijo que usted es un muchacho juicioso. Eso no lo dice de nadie, ¿sabe?"',go:'z'},
+  z:E('Aprobado por la suegra','Salió con un tupper de sancocho y la bendición de la suegra. El suegro todavía lo está pensando.',(f,i)=>{relPts(i,8+(f.p||0)*3);mem('suegra','Conoció a la familia de '+p.n+' 👵');return '💕 +'+(8+(f.p||0)*3)+' de cariño. Si te mudas y siguen bien, se pueden ir a vivir juntos.'})}}}},
+ {id:'juntos',e:'🏠',t:'¿Nos vamos a vivir juntos?',hint:'Novios, 150 de cariño y tu propio apartaestudio',cond:i=>{const r=relOf(i);return r&&r.lvl===4&&r.pts>=150&&vivOf(i)>=1&&isDone(i,'suegra')},build:i=>{const r=R[i],p=relOf(i);return{title:'¿Nos vamos a vivir juntos?',start:'a',n:{
+  a:{bg:'casa',cap:'Capítulo · Juntos',who:NAR,txt:p.n+' ya tiene cepillo de dientes en el apartamento de '+r.a+'. Y media ropa. Y su cojín favorito.',go:'b'},
+  b:{bg:'casa',who:p.n,txt:'"Oiga... yo ya prácticamente vivo aquí. ¿Y si lo hacemos oficial? Así pagamos el arriendo entre los dos."',ch:[['"¡De una! Bienvenida a la casa"','c1'],['"Déjeme pensarlo unos días"','c2']]},
+  c1:{bg:'casa',who:NAR,txt:'Esa noche cocinan juntos por primera vez. Se quema el arroz. No importa.',go:'z1'},
+  c2:{bg:'casa',who:p.n,txt:'"Listo... piénselo. Yo lo espero. Pero no mucho, ¿oyó?"',go:'z2'},
+  z1:E('Viven juntos','Ahora el arriendo se paga entre dos: gastas 25 % menos cada semana. Y siempre hay alguien esperándote.',(f,i)=>{relSet(i,{lvl:5});relPts(i,15);mem('juntos','Se fue a vivir con '+p.n+' 🏠');return '💕 Viven juntos. Los gastos de la semana bajan 25 %.'}),
+  z2:E('Pensándolo','Todavía no. Pero el cojín se quedó.',(f,i)=>{relPts(i,-5);const L=lifeOf(i);L.done=L.done.filter(x=>x!=='juntos');jset('zr_life_'+i,L);return 'El capítulo volverá a salir más adelante.'})}}}},
+ {id:'crisis',e:'💔',t:'Me tienes abandonada',hint:'Si dejas de salir con tu pareja',cond:i=>{const r=relOf(i);return r&&r.lvl>=3&&r.neg>=1},build:i=>{const r=R[i],p=relOf(i);return{title:'Me tienes abandonada',start:'a',n:{
+  a:{bg:'noche',cap:'Capítulo · La pelea',who:NAR,txt:'11 p.m. '+r.a+' llega muerto del turno. En el celular: 14 mensajes de '+p.n+' y un "ok." con punto final. Eso es grave.',go:'b'},
+  b:{bg:'noche',who:p.n,fx:'phone',txt:'"Usted ya no tiene tiempo para mí. Todo es Zippy, Zippy, Zippy. ¿Yo qué soy? ¿Un pedido que se le olvidó entregar?"',ch:[['Ir a verla ya mismo con una flor','c1',f=>f.p=2],['"Es que estoy trabajando para los dos"','c2',f=>f.p=1],['"Usted es muy intensa"','c3']]},
+  c1:{bg:'noche',who:p.n,txt:'"...¿A esta hora? Usted está loco. Bueno, entre. Pero mañana me invita a salir."',go:'z1'},
+  c2:{bg:'noche',who:p.n,txt:'"Ya sé... pero quiero que también trabaje un poquito en nosotros."',go:'z1'},
+  c3:{bg:'noche',who:NAR,txt:'Silencio. Un silencio largo. Y después: "Buenas noches." Ni un emoji.',ch:[['Pedirle perdón de corazón','c1'],['Dejar así','z2']]},
+  z1:E('Reconciliación','Arreglaron las cosas. Pero quedó claro: hay que sacar tiempo para ella.',(f,i)=>{relSet(i,{neg:0,last:dayOf(i)});relPts(i,(f.p||0)*3);return '💕 Siguen juntos. Invítala a salir seguido en las tardes.'}),
+  z2:E('Se acabó','A veces el amor no aguanta un turno doble todos los días.',(f,i)=>{localStorage.removeItem('zr_rel_'+i);const L=lifeOf(i);L.done=L.done.filter(x=>!['conocer','primera','novios','suegra','juntos','crisis'].includes(x));jset('zr_life_'+i,L);mem('ruptura','Terminó con '+p.n+' 💔');return '💔 Terminaron. Más adelante puede aparecer alguien nuevo.'})}}}},
+ {id:'sueno',e:'⭐',t:'',hint:'Desde el día 12, con $500.000 ahorrados',cond:i=>dayOf(i)>=12&&savOf(i)>=500000,build:i=>{const r=R[i],D=dreamOf(i);return{title:D.t,start:'a',n:{
+  a:{bg:D.bg,cap:'Capítulo · '+D.t,who:NAR,txt:'Después de tantos días entre domicilios y camellos, a '+r.a+' le llega la oportunidad que estaba esperando.',go:'b'},
+  b:{bg:D.bg,who:D.who,txt:D.hi,ch:[['Invertir $400.000 para '+D.inv,'c1'],['"Todavía no estoy listo"','c2']]},
+  c1:{bg:D.bg,who:NAR,txt:'Saca los ahorros, respira hondo y le apuesta todo a su '+D.biz+'.',go:'z1'},
+  c2:{bg:D.bg,who:D.who,txt:'"Bueno, mijo. Pero las oportunidades no esperan. Piénselo."',go:'z2'},
+  z1:E('Mi propio negocio',D.win,(f,i)=>{sv(i,-400000);ls.set('zr_biz_'+i,'1');mem('negocio','Arrancó su '+D.biz+' ⭐');return '⭐ Desde ahora tu camello paga 25 % más (cuando lo juegas tú, no en visitas).'}),
+  z2:E('Será después','La oportunidad queda en pausa.',(f,i)=>{const L=lifeOf(i);L.done=L.done.filter(x=>x!=='sueno');jset('zr_life_'+i,L);return 'Este capítulo volverá a salir otro día.'})}}}},
+ {id:'mes',e:'🗓️',t:'Un mes en Zippy',hint:'Al llegar al día 30',cond:i=>dayOf(i)>=30,build:i=>{const r=R[i],rl=relOf(i);return{title:'Un mes en Zippy',start:'a',n:{
+  a:{bg:'base',cap:'Capítulo · Un mes',who:NAR,txt:'Día 30. Juan Camilo reúne a todos en la base. Tiene una hoja en la mano y cara de evaluación.',go:'b'},
+  b:{bg:'base',who:'Juan Camilo',txt:'"'+r.a+', venga. Un mes ya. Le llegaron quejas, le llegaron felicitaciones... y una señora que dice que usted le debe un pandebono."',ch:[['"Todo lo hice con amor, jefe"','c',f=>f.p=1],['"¿Me va a subir el sueldo?"','c',f=>f.p=2]]},
+  c:{bg:'base',who:'Juan Camilo',txt:f=>f.p===2?'"¡Jajaja! ¿Subir? Bueno... le doy un bono. Pero no se acostumbre."':'"Eso se nota. Siga así, mijo. Tome, un bono por el mes."',go:'z'},
+  z:E('Un mes rodando','Treinta días, cientos de pedidos y '+(rl&&rl.lvl>=3?'alguien especial que lo espera en la casa':'muchas historias para contar')+'.',(f,i)=>{sv(i,100000);mem('mes','Cumplió un mes en Zippy 🗓️');return 'Bono de Juan Camilo: +$100.000.'})}}}},
+ {id:'casa',e:'🏡',t:'Las llaves de la casa',hint:'Cuando compres casa propia',cond:i=>vivOf(i)>=3,build:i=>{const r=R[i],rl=relOf(i);return{title:'Las llaves de la casa',start:'a',n:{
+  a:{bg:'casa',cap:'Capítulo · Casa propia',who:NAR,txt:'Notaría de Rionegro. '+r.a+' firma veinte hojas que no entiende. El notario le entrega unas llaves.',go:'b'},
+  b:{bg:'casa',who:'El notario',txt:'"Felicitaciones. Ya es propietario. Bueno, propietario con el banco... pero propietario."',go:'c'},
+  c:{bg:'casa',who:rl&&rl.lvl>=4?rl.n:'Mamá',txt:rl&&rl.lvl>=4?'"¡Nuestra casa! Yo escojo el color de la sala, usted el del garaje."':'"Mijo, usted no sabe lo orgullosa que estoy. Del domicilio a la casa propia."',go:'d'},
+  d:{bg:'fiesta',who:NAR,txt:'Esa noche toda la base llega con gaseosa, pizza y un parlante. Hasta Juan Camilo llega... tarde, eso sí.',go:'z'},
+  z:E('Casa propia','De una pieza de tres por tres a una casa con patio. Esto empezó con una moto y un casco.',(f,i)=>{mem('casa','Recibió las llaves de su casa propia 🏡');return '🏡 ¡Lo lograste!'})}}}}];
+let _pp=null;function newPartnerPreview(i){if(_pp&&_pp.i===i)return _pp;const used=new Set(R.map(q=>q.n.split(' ')[0]));const n=shuf(GIRL_NAMES.filter(x=>!/\./.test(x)&&!used.has(x)))[0];
+ const f={fem:1,eye:pick(['#6b4423','#3f6b3a','#3b2414','#2f5d8a']),skin:pick(['#e0ac82','#f1c9a5','#b47a52','#d9a47a','#c98b5e','#8d5a3b']),hair:pick(['#2a1a12','#6b3e1f','#141414','#b07a3c','#3a2416']),style:pick(['long','long','pony','rulos']),shirt:pick(['#e63946','#264653','#f77f00','#2a9d8f','#8b5cf6','#ec4899']),lips:1,smile:.6};
+ NPCF[n]=f;_pp={i,n,f};return _pp}
+function lifeAvail(i){return LIFE.filter(c=>!isDone(i,c.id)&&c.cond(i))}
+function lifeCheck(){if(me<0||PRACTICE)return;const i=me,L=lifeOf(i),nw=lifeAvail(i).filter(c=>!L.seen.includes(c.id));if(!nw.length)return;nw.forEach(c=>L.seen.push(c.id));jset('zr_life_'+i,L);
+ const c=nw[0];toast('📖 Nuevo capítulo de tu vida',(c.t||dreamOf(i).t)+'. Míralo en 🏠 Mi vida.')}
+function startLife(id){const i=me,c=LIFE.find(q=>q.id===id);if(!c||!c.cond(i)||isDone(i,id))return;const rl=relOf(i);if(rl&&rl.n&&rl.f)NPCF[rl.n]=rl.f;const S=c.build(i);S.life=id;S.ends=1;startStory(i,S)}
+function lifeEnd(n){const i=ST.i,id=ST.S.life;let sum='';lifeDone(i,id);_pp=null;try{sum=n.apply?n.apply(ST.f,i)||'':''}catch(e){console.warn(e)}pushRank();
+ $('s_box').classList.add('hide');$('s_cap').textContent='';setTimeout(()=>{if(!ST)return;$('s_en').textContent='Capítulo de tu vida';$('s_et').textContent=n.title;$('s_ex').textContent=n.txt;$('s_ec').textContent=sum;$('s_again').classList.add('hide');$('s_menu').textContent='Volver a Mi vida';$('s_end').classList.remove('hide');speak(n.title,'otro')},900)}
+
+// ===================== LA CASA (dibujo) =====================
+function drawHouse(i){const cv=$('vd_house');if(!cv)return;const c=cv.getContext('2d'),W2=cv.width,H2=cv.height,v=vivOf(i),k=casaOf(i),rl=relOf(i),r=R[i];c.clearRect(0,0,W2,H2);
+ const wall=['#d9c8a9','#e8e1d4','#dfe8ef','#f3e6d0'][v],floor=['#8a6a4a','#b08a5f','#c9b59a','#a0764e'][v];
+ c.fillStyle=wall;c.fillRect(0,0,W2,H2*.62);c.fillStyle=floor;c.fillRect(0,H2*.62,W2,H2*.38);c.fillStyle='rgba(0,0,0,.08)';for(let x0=0;x0<W2;x0+=60)c.fillRect(x0,H2*.62,2,H2*.38);
+ if(v===0){c.fillStyle='rgba(0,0,0,.06)';for(let y0=20;y0<H2*.6;y0+=40)for(let x0=(y0/40%2)*40;x0<W2;x0+=80)c.fillRect(x0,y0,60,4);c.fillStyle='#fffbe0';c.beginPath();c.arc(W2/2,30,10,0,PI2);c.fill();c.strokeStyle='#555';c.beginPath();c.moveTo(W2/2,0);c.lineTo(W2/2,20);c.stroke()}
+ // ventana
+ const wx=v===0?W2*.66:W2*.58,ww=v===0?110:v===3?220:170;c.fillStyle='#6b4a2a';c.fillRect(wx-6,40,ww+12,130);const sky=c.createLinearGradient(0,46,0,164);sky.addColorStop(0,'#7ec8f0');sky.addColorStop(1,'#d9f0ff');c.fillStyle=sky;c.fillRect(wx,46,ww,118);
+ c.fillStyle=v===3?'#5aa85a':'#9aa7b4';if(v===3){c.fillRect(wx,130,ww,34);c.fillStyle='#3d8b3d';for(let q=0;q<5;q++){c.beginPath();c.arc(wx+20+q*45,128,16,0,PI2);c.fill()}}else{for(let q=0;q<4;q++)c.fillRect(wx+10+q*ww/4,90-q%2*25,ww/5,74+q%2*25)}
+ c.fillStyle='#6b4a2a';c.fillRect(wx+ww/2-3,46,6,118);c.fillRect(wx,103,ww,5);
+ if(v>=2){c.fillStyle='#a0a8b0';c.fillRect(W2*.36,0,8,H2*.62)}
+ const em=(e,x0,y0,s)=>{c.font=EMO(s);c.textAlign='center';c.textBaseline='alphabetic';c.fillText(e,x0,y0)};
+ const fy=H2*.62;
+ if(v>=1){c.fillStyle='#ececec';c.fillRect(20,fy-80,120,80);c.fillStyle='#555';c.fillRect(30,fy-70,40,10);c.fillRect(80,fy-70,40,10);c.fillStyle='#bbb';c.fillRect(20,fy-84,120,6);if(k.cafetera)em('☕',120,fy-88,30)}
+ if(v>=2){c.fillStyle='#4a6fa5';rr(c,W2*.4,fy-10,170,60,14);c.fill();c.fillStyle='#3b5a8a';rr(c,W2*.4,fy-40,170,40,14);c.fill()}
+ em('🛏️',k.cama?(v>=2?W2*.2:W2*.22):W2*.2,fy+70,k.cama?96:70);
+ if(k.tv){c.fillStyle='#222';rr(c,v>=2?W2*.43:W2*.36,fy-130,130,78,6);c.fill();c.fillStyle='#2e86de';c.fillRect((v>=2?W2*.43:W2*.36)+6,fy-124,118,66);c.fillStyle='#fff';c.font='800 13px system-ui';c.textAlign='center';c.fillText('Fútbol',(v>=2?W2*.43:W2*.36)+65,fy-86)}
+ if(k.nevera)em('🧊',v>=1?175:W2*.9,fy+20,64);
+ if(k.consola)em('🎮',v>=2?W2*.52:W2*.44,fy+40,40);if(k.portatil)em('💻',W2*.62,fy+46,44);if(k.parlante)em('🔊',W2*.94,fy+10,42);if(k.cuadro){c.fillStyle='#ffd23f';c.fillRect(W2*.08,50,80,56);c.fillStyle='#13306b';c.fillRect(W2*.08+8,58,64,40);c.fillStyle='#e63946';c.fillRect(W2*.08+8,90,64,8);c.fillStyle='#fff';c.font='700 10px system-ui';c.textAlign='center';c.fillText('COLOMBIA',W2*.08+40,82)}
+ if(k.plantas){em('🪴',W2*.5,fy+6,44);em('🪴',W2*.97,fy+80,38)}if(k.pesas)em('🏋️',W2*.75,fy+110,46);if(k.ropa)em('👕',W2*.06,fy-20,34);if(k.perro)em('🐶',W2*.58,fy+120,52);
+ // personas
+ const px=W2*.4,py=fy+62;c.save();c.translate(px,py);c.scale(1.35,1.35);c.translate(-px,-py);c.fillStyle='rgba(0,0,0,.2)';ell(c,px,py+46,40,10);c.fill();c.fillStyle=JACKET||'#13306b';rr(c,px-34,py+4,68,46,20);c.fill();drawFace(c,px,py-24,34,r,4);
+ if(rl&&rl.lvl>=4&&rl.f){const qx=px+90,live=rl.lvl>=5;c.fillStyle='rgba(0,0,0,.2)';ell(c,qx,py+46,36,9);c.fill();c.fillStyle=rl.f.shirt||'#e63946';rr(c,qx-30,py+6,60,44,20);c.fill();c.save();c.beginPath();c.arc(qx,py-22,32,0,PI2);c.clip();c.fillStyle='#f6e7d7';c.fillRect(qx-32,py-54,64,64);npcFace(c,qx,py-14,22,rl.f);c.restore();c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.arc(qx,py-22,32,0,PI2);c.stroke();em('❤️',(px+qx)/2,py-56,26);
+  c.fillStyle='rgba(255,255,255,.9)';rr(c,qx-46,py+54,92,22,11);c.fill();c.fillStyle='#c2185b';c.font='800 13px system-ui';c.textAlign='center';c.fillText(rl.n+(live?' 🏠':' (visita)'),qx,py+70)}c.restore();
+ // moto parqueada
+ c.save();c.translate(W2-90,H2-58);c.rotate(-Math.PI/2);c.scale(1.4,1.4);drawMoto(c,{...r,moto:r.moto},false);c.restore();
+ c.fillStyle='rgba(19,48,107,.88)';rr(c,10,10,Math.min(W2-20,26+c.measureText(VIV[v][1]).width*2.2),34,12);c.fill();c.fillStyle='#fff';c.font='800 18px system-ui';c.textAlign='left';c.fillText(VIV[v][2]+' '+VIV[v][1],22,33)}
+ACTT.plan_cita={bg:['#3a1030','#8a2a5a'],tap:{t:'Enamórala',d:'Toca lo que la hace feliz. ¡Nada de celular ni de hablar de la ex!',good:[['🌹','Flor'],['😂','Chiste'],['👂','Escucharla'],['📸','Foto juntos']],bad:[['📱','Celular'],['🙄','La ex']],okS:'¡Le gustó!',badS:'¡Uy, no!'},
+ sort:{t:'¿Qué le gusta y qué no?',bins:['Le encanta','Le da igual','Lo odia'],items:[['Que le pregunte por su día',0],['Los perros calientes',0],['Las fotos juntos',0],['El fútbol',1],['Las motos',1],['El reggaetón viejo',1],['Que llegue tarde',2],['Que mire el celular',2],['Que hable de la ex',2]]},
+ timing:{t:'El momento justo',lines:['Tómale la mano en el momento justo','Di el chiste cuando ella esté tomando gaseosa','Dale el beso antes de que llegue el bus','Paga la cuenta antes que ella']},
+ order:{t:'Recuerda lo que te contó',icons:[['🐶','Su perro'],['📚','Su parcial'],['🍕','Su comida favorita'],['🎵','Su canción'],['👵','Su abuela'],['🌻','Su flor favorita']]},
+ swipe:{t:'¿Lo dices o no?',rule:'Sí a lo bonito. No a lo que la embarra.',items:[['"Se ve muy linda hoy"',1],['"¿Usted engordó?"',0],['"Me encanta cómo se ríe"',1],['"Mi ex hacía eso mismo"',0],['"¿Quiere el último pedazo?"',1],['"Pague usted, que yo invité la otra vez"',0],['"Le guardé un pandebono"',1],['"Espere contesto este pedido"',0]]},
+ count:{t:'¿Cuántas estrellas había en el cielo?',e:'⭐'}};
+TWD.plan_cita={ph:[['Cita','Arrancó la cita.',''],['Ya hay confianza','Todo vale DOBLE por 15 segundos.','x'],['El final','Último empujón: +10 segundos.','t']],ok:[['yo','Creo que voy bien...']],bad:[['yo','Uy, la embarré...']],dec:[{w:'Ella',t:'La pregunta',x:'"¿Y usted qué quiere en la vida?"',o:[['"Una casa y una moto bacana"',{x:8,r:'Le gustó que tenga metas.'}],['"Un perro caliente"',{t:5,r:'Se rió.'}]]}]};
+
+function newMini(){const r=R[sel];areaFit();try{toastClear()}catch(e){}const V=VISIT,pl=V&&V.plan?(V.plan==='cita'?CITA:PLANS.find(q=>q.id===V.plan)):null,job=pl?'plan_'+pl.id:(V&&V.host!=null?R[V.host].mini.job:r.mini.job);
  G={mode:'mini',r,job,host:pl?pl.h:(V&&V.host!=null?V.host:null),plan:pl?pl.id:null,t:0,dur:pl?60:80,money:0,tx:[],fx:[],over:false,paused:false,shake:0};G.M=MINIS[job]?MINIS[job]():PLAN_M();G.M.init();twInit();
  lastT='';hudFace();show('game');say('¡A camellar!',W/2,AY+AH*.5,'#fff',32,1.6)}
 function updMini(dt){const g=G;g.t+=dt;g.shake=Math.max(0,g.shake-dt);
@@ -2685,7 +2928,7 @@ function stopMusic(){if(!AM)return;const a=AM;AM=null;try{a.g.gain.linearRampToV
 function storyMenu(){show('smenu');$('sm_list').innerHTML=R.map((r,i)=>{const S=STORIES[i],got=endsOf(i).length;return `<button class="srow" data-s="${i}"><canvas width="112" height="112"></canvas><span><b>${esc(r.a)}</b><em>${esc(S.title)}</em><small>Finales descubiertos: ${got} de ${S.ends}</small></span></button>`}).join('');
  $('sm_list').querySelectorAll('canvas').forEach((cv2,i)=>drawFace(cv2.getContext('2d'),56,56,52,R[i],6))}
 $('sm_list').onclick=e=>{const b=e.target.closest('.srow');if(b)startStory(+b.dataset.s)};
-function startStory(i){sel=i;unlockVoice();try{speechSynthesis.cancel()}catch(e){}const S=STORIES[i];ST={i,S,f:{},node:null,shown:0,full:'',t:0,fade:1,bg:'noche',lastBg:null};
+function startStory(i,S0){sel=i;unlockVoice();try{speechSynthesis.cancel()}catch(e){}const S=S0||STORIES[i];$('s_again').classList.remove('hide');$('s_menu').textContent=S0?'Volver a Mi vida':'Volver a las historias';ST={i,S,f:{},node:null,shown:0,full:'',t:0,fade:1,bg:'noche',lastBg:null};
  show('story');$('s_end').classList.add('hide');$('s_box').classList.add('hide');$('s_ch').innerHTML='';$('s_cap').textContent='';
  $('s_t1').textContent=R[i].a;$('s_t2').textContent=S.title;$('s_title').classList.add('on');ST.bg=S.n[S.start].bg;startMusic();musicMood(ST.bg);
  sizeStory();requestAnimationFrame(storyLoop);setTimeout(()=>{if(!ST)return;$('s_title').classList.remove('on');goNode(S.start)},2800)}
@@ -2706,10 +2949,10 @@ $('s_ch').onclick=e=>{const b=e.target.closest('.sopt');if(!b||!ST)return;const 
  if(b.classList.contains('next')){goNode(typeof n.go==='function'?n.go(ST.f):n.go);return}
  const c=n.ch[+b.dataset.k];if(c[2])c[2](ST.f);$('s_ch').innerHTML='';goNode(typeof c[1]==='function'?c[1](ST.f):c[1])};
 $('s_box').onclick=e=>{if(!ST||e.target.closest('.sopt'))return;if(ST.shown<ST.full.length){ST.shown=ST.full.length;$('s_line').textContent=ST.full;showChoices()}};
-function showEnding(n){const i=ST.i,got=endsOf(i);if(!got.includes(n.num)){got.push(n.num);ls.set('zr_end_'+i,JSON.stringify(got))}
+function showEnding(n){if(ST&&ST.S.life){lifeEnd(n);return}const i=ST.i,got=endsOf(i);if(!got.includes(n.num)){got.push(n.num);ls.set('zr_end_'+i,JSON.stringify(got))}
  $('s_box').classList.add('hide');$('s_cap').textContent='';setTimeout(()=>{if(!ST)return;$('s_en').textContent='Final '+n.num+' de '+ST.S.ends;$('s_et').textContent=n.title;$('s_ex').textContent=n.txt;
   $('s_ec').textContent='Finales descubiertos: '+got.length+' de '+ST.S.ends+(got.length<ST.S.ends?' · Juega otra vez y toma otras decisiones.':' · ¡Los descubriste todos!');$('s_end').classList.remove('hide');speak(n.title,'otro');if(got.length===ST.S.ends)toast('Modo historia','Descubriste todos los finales de '+R[i].a)},900)}
-function exitStory(){ST=null;stopMusic();try{speechSynthesis.cancel()}catch(e){}if(TTS)try{TTS.stop()}catch(e){}storyMenu()}
+function exitStory(){const lf=ST&&ST.S&&ST.S.life;if(lf){ST=null;stopMusic();try{speechSynthesis.cancel()}catch(e){}if(TTS)try{TTS.stop()}catch(e){}openVida();return}ST=null;stopMusic();try{speechSynthesis.cancel()}catch(e){}if(TTS)try{TTS.stop()}catch(e){}storyMenu()}
 $('s_again').onclick=()=>{const i=ST?ST.i:sel;startStory(i)};$('s_menu').onclick=exitStory;$('s_skip').onclick=exitStory;
 let stLast=0;
 function talkBlip(){if(!SFX||!voiceOn||!ST)return;const sp=ST.spk;if(sp==='nar')return;let base=sp==='yo'?300:250;const nm=ST.npc||'';if(sp==='npc'){let hsh=0;for(const ch of nm)hsh=(hsh*31+ch.charCodeAt(0))%997;base=(NPCF[nm]&&NPCF[nm].fem)?380+hsh%90:170+hsh%110;if(/Juan Camilo|Milo|Don |Policía/.test(nm))base=140}
@@ -2987,7 +3230,8 @@ function drawObj(o){if(funDraw(o))return;if(o.k==='esc'){drawEsc(o);return}if(o.
  c.restore()}
 function drawMoto(c,r,rider){const m=r.moto||{t:'calle',c:r.c},mc=m.c,t=m.t;
  const bg=w=>{const q=c.createLinearGradient(-w,0,w,0);q.addColorStop(0,shade(mc,-45));q.addColorStop(.5,mc);q.addColorStop(1,shade(mc,-45));return q};
- if(t==='scooter'){c.fillStyle='#222';rr(c,-6,-48,12,18,6);c.fill();rr(c,-7,26,14,20,6);c.fill();
+ if(['naked','touring','clasica','electrica'].includes(t))drawMotoX(c,t,mc);
+ else if(t==='scooter'){c.fillStyle='#222';rr(c,-6,-48,12,18,6);c.fill();rr(c,-7,26,14,20,6);c.fill();
   c.fillStyle=bg(17);rr(c,-17,-40,34,66,15);c.fill();c.fillStyle='#2b2b2b';rr(c,-11,-16,22,22,5);c.fill();
   c.fillStyle='rgba(255,255,255,.3)';ell(c,0,-33,10,4);c.fill();c.fillStyle='#fff8d0';ell(c,0,-42,7,3);c.fill();
   c.fillStyle='#2b2b2b';rr(c,-20,-34,40,5,2.5);c.fill();ell(c,-21,-38,4,3);c.fill();ell(c,21,-38,4,3);c.fill()}
